@@ -237,11 +237,7 @@ The third test, of the seven stars that we timed last, is inconclusive. It gives
 
 The fourth test confirms the result on the 57 new stars. It gives $\Lambda=31.9$, whereas the random orbits give a median of 3.2 and a 95th percentile of 11.6. None of 5000 random sets reaches the true value. None of the 400 simulated data sets without a signal gives so small a $p$-value, which meets our criterion. In the finer calibration, three of 20,000 do, so the calibrated value is $p=2\times10^{-4}$, with an upper limit of $4\times10^{-4}$. For comparison, 10\% of the simulated sets give an uncalibrated $p<0.05$. No star contributes more than 6.3 to $\Lambda$. Without the five stars that favor their orbits most, the uncalibrated value is $p=0.002$. The two stars that are eligible for the first test, TYC~9244-433-1 and TYC~2660-164-1, have $p=0.006$ and $p=0.049$, which combine to $p=0.003$.
 
-These simulations use a model of the noise that was fitted to the control stars. The controls have good astrometric fits, more sectors (a median of six against five) and smaller errors (177~s against about 500~s) than the stars with orbits, so the model may not suit those stars. After the tests, we therefore repeated them with the real timing of the control stars. Each star with an orbit took the epochs, errors and timing of a control star with a similar number of sectors and error, and kept its DR4 orbit. If the orbits have random phases, 5\% of such sets give $p<0.05$, as they should. If we add the orbital signal, all sets do. With the DR4 orbits themselves, the rate is 2\% for the 57 new stars but 37\% for the 84 stars of the second test. The second test is therefore less secure than its $p$-value suggests. The largest part comes from HD~132988, whose orbit of 3256~d resembles the slow curvature that some control stars show. The result still stands: only one of 2000 sets reaches the observed excess of $\Lambda$ over the random median, which gives $p=0.001$, with an upper limit of 0.0024. The 68 stars with orbits shorter than 2000~d also pass alone, and none of 2000 sets reaches their excess. For the new stars, none of 2000 sets does. If the control stars are drawn without regard to their errors, the fractions are 0.9\% for the second test and 0.6\% for the fourth.
-
-The joint fit gives a mean $|k|$ of 1.23 for all 166 stars, with a 95\% credible interval of 1.09--1.39 (Table~\ref{tab:population}). The errors of the DR4 orbits are included. For the 109 stars of the first three tests alone, without the later sectors, the mean is 1.11 (1.01--1.26). In 24 simulated data sets with the first 102 stars, the fit recovered the mean without bias.
-
-A few stars produce most of the excess over one. The two new stars with precise timing both have $|k|$ near two (Section~\ref{sec:light}). Without them, HD~63204 and HD~210071, the mean is 1.07 (0.99--1.17) and the scatter falls from 0.43 to 0.14. We chose these four stars after seeing the result. Most stars are thus consistent with the predicted delay, and a minority have a larger one. This is the pattern expected if most companions are faint and a few are bright.
+These simulations use a model of the noise that was fitted to the control stars. The controls have good astrometric fits, more sectors (a median of six against five) and smaller errors (177~s against about 500~s) than the stars with orbits, so the model may not suit those stars. After the tests, we therefore repeated them with the real timing of the control stars. Each star with an orbit took the epochs, errors and timing of a control star with a similar number of sectors and error, and kept its DR4 orbit. If the orbits have random phases, 5\% of such sets give $p<0.05$, as they should. If we add the orbital signal, all sets do. With the DR4 orbits themselves, the rate is 2\% for the 57 new stars but 37\% for the 84 stars of the second test. The largest part comes from HD~132988, whose orbit of 3256~d resembles the slow curvature that some control stars show. The result still stands: only one of 2000 sets reaches the observed excess of $\Lambda$ over the random median, which gives $p=0.001$, with an upper limit of 0.0024. The 68 stars with orbits shorter than 2000~d also pass alone, and none of 2000 sets reaches their excess. For the new stars, none of 2000 sets does. If the control stars are drawn without regard to their errors, the fractions are 0.9\% for the second test and 0.6\% for the fourth.
 
 \begin{table*}[t]
 \centering
@@ -253,6 +249,12 @@ A few stars produce most of the excess over one. The two new stars with precise 
 \smallskip
 \parbox{0.8\textwidth}{\footnotesize Values are posterior medians with 95\% credible intervals. The last column, $f_{\rm near}$, is the fraction of stars with a delay within 50\% of the prediction. $^{\rm a}$ HD~63204 and HD~210071. $^{\rm b}$ Also without TYC~9244-433-1 and TYC~2660-164-1. All four were chosen after seeing the result.}
 \end{table*}
+
+The rates of 2\% and 37\% depend on when the control stars were observed. A control star with a similar number of sectors can have a different time span and different gaps. In the median, only about a third of the epochs of a star have an epoch of its control star within 120~d. We therefore repeated the check with the observing window of each star itself. The star kept its own epochs and took the residuals and errors of a control star at the nearest epochs, at most 120~d away. We used only control stars that match at least 70\% of the epochs; one of the 57 new stars has none and took the most similar control star instead. The errors of these control stars are smaller than those of the stars with orbits, by a factor of 1.8 in the median. With the DR4 orbits, 4\% of the sets then give $p<0.05$ in both tests, as they should. None of 2000 sets reaches the observed excess in either test, so $p=5\times10^{-4}$, with an upper limit of 0.0015. Slow changes of the rotation therefore do not explain the agreement of either group. For the second test we quote the larger value, $p=0.001$, from the first check.
+
+The joint fit gives a mean $|k|$ of 1.23 for all 166 stars, with a 95\% credible interval of 1.09--1.39 (Table~\ref{tab:population}). The errors of the DR4 orbits are included. For the 109 stars of the first three tests alone, without the later sectors, the mean is 1.11 (1.01--1.26). In 24 simulated data sets with the first 102 stars, the fit recovered the mean without bias.
+
+A few stars produce most of the excess over one. The two new stars with precise timing both have $|k|$ near two (Section~\ref{sec:light}). Without them, HD~63204 and HD~210071, the mean is 1.07 (0.99--1.17) and the scatter falls from 0.43 to 0.14. We chose these four stars after seeing the result. Most stars are thus consistent with the predicted delay, and a minority have a larger one. This is the pattern expected if most companions are faint and a few are bright.
 
 The fitted fraction of stars that follow their orbits is not a useful measure, although we had planned to quote it. It is 0.98 with the true orbits, but in three sets with orbits exchanged between stars it ranges from 0.51 to 0.74, because the model can accept a wide range of $|k|$ as agreement. We therefore computed the fraction $f_{\rm near}$ of stars with a delay within 50\% of the prediction. It is 0.64 (0.49--0.80) with the true orbits and 0.09--0.21 with exchanged orbits. We chose this measure after seeing the first fit and did not calibrate it on simulations. For the new stars alone, and for the stars outside the first test, its interval overlaps those with exchanged orbits. The evidence from these stars is therefore the second and fourth tests, not this fraction.
 
@@ -275,7 +277,14 @@ DR4 includes velocities for single transits \citep{Blomme2026}. They provide a t
 \label{fig:ratio}
 \end{figure}
 
-Nine stars have $k_{\rm RV}$ different from zero by more than $2\sigma$. In eight of them the sign agrees with the timing. The exception is HD~63204. For all 18 stars, we summed $k_{\rm RV}$ times the sign of $k$ from timing, with weights $1/(\sigma^2+0.2^2)$, where $\sigma$ is the error of $k_{\rm RV}$ and 0.2 allows for intrinsic scatter. Of the $2^{18}$ possible sets of signs, a fraction 0.0028 gives a sum at least as large as the observed one. An uncertain sign from timing can only weaken this result. We also measured velocities from the epoch spectra ourselves, and obtained the same signs for these nine stars. Our first version of that measurement compared each spectrum with a mean that included it, and it was biased toward zero. We corrected it using eight binaries with DR4 spectroscopic orbits, for which the final version gives a mean amplitude ratio of 1.06.
+Nine stars have $k_{\rm RV}$ different from zero by more than $2\sigma$. In eight of them the sign agrees with the timing. The exception is HD~63204. For all 18 stars, we summed $k_{\rm RV}$ times the sign of $k$ from timing, with weights $1/(\sigma^2+0.2^2)$, where $\sigma$ is the error of $k_{\rm RV}$ and 0.2 allows for intrinsic scatter. Of the $2^{18}$ possible sets of signs, a fraction 0.0028 gives a sum at least as large as the observed one. This fraction takes the signs from timing as known. A wrong sign would lower the agreement on average, but it could also raise it by chance. We therefore drew the signs at random, with the probabilities that follow from the errors of the timing and of the orbits. On average, 0.08 of the 18 signs is wrong. Eight of the nine stars agree in 99\% of the draws, and the fraction stays below 0.0041 in 97.5\% of them. We also measured velocities from the epoch spectra ourselves, and obtained the same signs for these nine stars. Our first version of that measurement compared each spectrum with a mean that included it, and it was biased toward zero. We corrected it using eight binaries with DR4 spectroscopic orbits, for which the final version gives a mean amplitude ratio of 1.06.
+
+\subsection{Stability of the clock}
+\label{sec:stability}
+
+A change of the rotation period that has nothing to do with an orbit would distort the delay, and with it the mass of the companion. We therefore measured how steady the rotation is in stars without a known companion. Our control stars have no DR4 non-single-star solution and a renormalized unit weight error below 1.2. Among the 33 controls with median timing errors below 100~s, 30 are consistent with a constant period at the 5\% level. Among the 38 stars with DR4 non-single solutions and the same precision, only 17 are. The chance of so large a difference is $4\times10^{-5}$ (Fisher's exact test, made after the main test).
+
+We fitted a quadratic ephemeris to the 75 controls with at least five sectors over at least 3.8~yr. Two have a curvature above $4\sigma$. HD~68555 has $\dot P/P = (7.7\pm0.6)\times10^{-6}$~yr$^{-1}$, and CD$-$44~3656 has $(-1.6\pm0.4)\times10^{-6}$~yr$^{-1}$. Without a sign of a companion in DR4, these are candidates for intrinsic period changes. HD~63204 shows that such changes can hide an orbit. Its residuals reach thousands of seconds and do not follow its DR4 orbit, which its velocities confirm.
 
 \begin{table*}[t]
 \centering
@@ -287,13 +296,6 @@ Nine stars have $k_{\rm RV}$ different from zero by more than $2\sigma$. In eigh
 \smallskip
 \parbox{0.95\textwidth}{\footnotesize From top to bottom: stars with a faint companion, stars with a bright companion, and undecided stars. Values are medians with 68\% intervals. The $p$-values give the agreement of the measured $|k|$ with each solution. For some undecided stars, only part of the draws has a solution with a single main-sequence star. HD~69193, the last of the 21 stars, is described in Section~\ref{sec:heavy}. Close pairs are not listed; Section~\ref{sec:faint} describes them.}
 \end{table*}
-
-\subsection{Stability of the clock}
-\label{sec:stability}
-
-A change of the rotation period that has nothing to do with an orbit would distort the delay, and with it the mass of the companion. We therefore measured how steady the rotation is in stars without a known companion. Our control stars have no DR4 non-single-star solution and a renormalized unit weight error below 1.2. Among the 33 controls with median timing errors below 100~s, 30 are consistent with a constant period at the 5\% level. Among the 38 stars with DR4 non-single solutions and the same precision, only 17 are. The chance of so large a difference is $4\times10^{-5}$ (Fisher's exact test, made after the main test).
-
-We fitted a quadratic ephemeris to the 75 controls with at least five sectors over at least 3.8~yr. Two have a curvature above $4\sigma$. HD~68555 has $\dot P/P = (7.7\pm0.6)\times10^{-6}$~yr$^{-1}$, and CD$-$44~3656 has $(-1.6\pm0.4)\times10^{-6}$~yr$^{-1}$. Without a sign of a companion in DR4, these are candidates for intrinsic period changes. HD~63204 shows that such changes can hide an orbit. Its residuals reach thousands of seconds and do not follow its DR4 orbit, which its velocities confirm.
 
 \section{Companions}
 \label{sec:companions}
@@ -325,6 +327,13 @@ HD~210071 may be a third case. It has $|k|=1.84\pm0.06$ from timing, against $0.
 \subsection{Companions too heavy for a single star}
 \label{sec:heavy}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/heavy.pdf}
+\caption{Rotation timing (left) and DR4 epoch velocities (right) of the two stars with heavy companions of little light. The lines are the predictions of the DR4 astrometric orbit for a companion without light. They are not fitted in amplitude or phase; only the direction of motion was chosen from the timing, and it is the same in the left and right panels. A linear ephemeris was removed from the timing and a constant from the velocities.}
+\label{fig:heavy}
+\end{figure*}
+
 A single main-sequence companion cannot make $\mathcal{A}$ much larger than about 0.3, because a heavier star also gives more light. Of the 166 timed stars, 162 have an astrometric orbit, and four of these orbits are too large for any such companion (Table~\ref{tab:heavy}). This selection uses the astrometry alone. We then asked whether the timing and the velocities agree that the companion is dark. For this step we accepted stars with five sectors, one fewer than in the first test, and we added it after we had seen the four stars.
 
 \begin{table*}[t]
@@ -340,21 +349,28 @@ A single main-sequence companion cannot make $\mathcal{A}$ much larger than abou
 
 In two of the four stars, all three measurements agree. HIP~2418, a B8 Si star, has $|k|=1.13$ (1.01--1.25) from timing and $1.14\pm0.23$ from velocities. HIP~50787, a B9 Si~Cr star, has $1.08$ (0.88--1.27) and $1.07\pm0.07$. The two methods also agree on the direction of motion in both stars (Figure~\ref{fig:heavy}). The companion therefore gives little light, and its mass is 1.92~$M_\odot$ (1.65--2.05) in HIP~2418 and 1.40~$M_\odot$ (1.32--1.47) in HIP~50787. For HIP~50787, DR4 also lists a spectroscopic orbit, which has a similar period and gives $1.05\pm0.11$.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/heavy.pdf}
-\caption{Rotation timing (left) and DR4 epoch velocities (right) of the two stars with heavy companions of little light. The lines are the predictions of the DR4 astrometric orbit for a companion without light. They are not fitted in amplitude or phase; only the direction of motion was chosen from the timing, and it is the same in the left and right panels. A linear ephemeris was removed from the timing and a constant from the velocities.}
-\label{fig:heavy}
-\end{figure*}
-
 Two kinds of companion remain. The first is a close pair of main-sequence stars, of about 1.0~$M_\odot$ each in HIP~2418 and 0.7~$M_\odot$ each in HIP~50787. Such a pair gives only 1--2\% of the light and would change $|k|$ by 2--5\%, which is less than our errors. The second is a compact object. A mass of 1.9~$M_\odot$ is above the limit for a white dwarf, so in HIP~2418 it would be a neutron star. In HIP~50787 it would be a neutron star or a very massive white dwarf. A bright pair would give $|k|\approx1.6$, which the timing disfavors but does not exclude ($p=0.08$ and 0.03).
 
 The data do not decide between a pair and a compact object. Close pairs in triple systems are common, so we regard a pair as the more ordinary explanation. The orbits, with eccentricities of 0.47 and 0.36, do not help: \citet{Shahaf2023} found typical eccentricities of 0.4 for Gaia binaries with probable neutron stars, but triple systems can have such orbits too.
 
 The other two stars are less clear. The timing and the velocities of HD~307699 are too imprecise. For HD~69193, the timing gives $|k|=1.47$ (1.17--1.80), and the velocities do not show the motion that a dark companion would cause. A bright pair fits the timing best, with a total mass of 3.0--3.9~$M_\odot$, but this star needs better velocities.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth,height=0.65\textheight,keepaspectratio]{figures/hd64369.pdf}
+\caption{HD~64369. Top: rotation timing and the joint orbit. Bottom: residuals of the DR4 epoch astrometry for a star without a companion (squares) and for the same joint orbit (circles). The timing fixes the direction of the motion and extends the coverage to 10.9~yr.}
+\label{fig:hd64369}
+\end{figure}
+
 \section{The companion of HD 64369}
 \label{sec:hd64369}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/history.pdf}
+\caption{Schematic of a possible history of an Ap star that began in a quadruple system. It is not to scale, and it is a proposal, not a result of our data. Blue: the stars that merge, and the Ap star that they form. Orange: the other pair. Dashed: the orbit of the two pairs around each other. Purple loops: magnetic field. The times are rough. The length of the cycles follows from the orbit of HIP~2418 today, and $10^6$~yr is the thermal time of a star of 3.2~$M_\odot$. The merger can happen at any time before the present.}
+\label{fig:history}
+\end{figure*}
 
 In the systems above, Gaia gives the orbit and the timing gives the light of the companion. In HD~64369 the orbit itself is incomplete, and the timing helps to complete it. DR4 gives an astrometric acceleration and its time derivative, which means that the orbit is longer than the Gaia baseline of 5.5~yr. The timing shows a wave with an amplitude of about 170~s over 29 sectors and 7.2~yr. The wave has the same shape in both pipelines and in the first and second harmonics of the light curve.
 
@@ -366,13 +382,6 @@ Figure~\ref{fig:hd64369} shows the joint orbit. If the rotation period is consta
 
 The data cover about half of the orbit, so a drift of the rotation period can imitate a part of it. The astrometry alone does not fix the orbit. We therefore repeated the fit with a quadratic term in the ephemeris. If this term is free, the period has a lower limit, about 6600~d at $2\sigma$, but no upper limit. The control stars show how large the drift can be. Without the two controls that have a clear curvature, the scatter of $\dot P/P$ is $3\times10^{-7}$~yr$^{-1}$, with an upper limit of $5\times10^{-7}$~yr$^{-1}$ at 95\% confidence. With a drift of the size of this limit, the period is 18--27~yr ($1\sigma$) or 16--35~yr ($2\sigma$), and the mass of the companion is 0.9--1.2~$M_\odot$. A random walk of the rotation phase of 30~s~yr$^{-1/2}$ instead of the drift gives similar ranges. A drift as large as that of HD~68555, or a random walk of 100~s~yr$^{-1/2}$, would remove the upper limit.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth,height=0.65\textheight,keepaspectratio]{figures/hd64369.pdf}
-\caption{HD~64369. Top: rotation timing and the joint orbit. Bottom: residuals of the DR4 epoch astrometry for a star without a companion (squares) and for the same joint orbit (circles). The timing fixes the direction of the motion and extends the coverage to 10.9~yr.}
-\label{fig:hd64369}
-\end{figure}
-
 We applied the same procedure to HD~68476, which also has an acceleration that changes with time. Its eight sectors allow an orbit with $|k|=1$, but they do not constrain it, because the fit has almost as many parameters as timing points.
 
 \section{Discussion}
@@ -381,13 +390,6 @@ We applied the same procedure to HD~68476, which also has an acceleration that c
 The size of the delay separates companions that Gaia alone cannot tell apart. This is the main use of the method for unresolved binaries in DR4. The classification of \citet{Shahaf2019} finds companions that are too heavy for their light, but for smaller orbits it leaves two masses. Photometry in several bands can choose between them if both stars follow the normal relation between mass and light \citep{BailerJones2026}, which is uncertain for Ap/Bp stars because their spectra are peculiar. The delay does not depend on the spectrum. It measures the orbit of the magnetic star directly, and a model of the companion's light is needed only to interpret the result.
 
 The companions also bear on the origin of the magnetic fields. If a merger made the magnetic star, then a system with a close pair as its companion began with at least four stars. Figure~\ref{fig:history} shows a possible history of such a system, with the masses of HIP~2418. In a quadruple of two close pairs, each pair tilts and stretches the orbit of the other. Calculations of such systems show that the inner orbits often become very eccentric, so that two stars can collide or merge and leave a triple \citep{Pejcha2013, Fang2018}. Simulations of a merger of two massive stars produce a strong magnetic field \citep{Schneider2019}, and the product, of about 17~$M_\odot$, becomes a slow rotator once it has relaxed \citep{Schneider2020}. We assume that the same holds at the lower masses of Ap/Bp stars. The merged star would then be the Ap star, and the other pair its faint companion.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/history.pdf}
-\caption{Schematic of a possible history of an Ap star that began in a quadruple system. It is not to scale, and it is a proposal, not a result of our data. Blue: the stars that merge, and the Ap star that they form. Orange: the other pair. Dashed: the orbit of the two pairs around each other. Purple loops: magnetic field. The times are rough. The length of the cycles follows from the orbit of HIP~2418 today, and $10^6$~yr is the thermal time of a star of 3.2~$M_\odot$. The merger can happen at any time before the present.}
-\label{fig:history}
-\end{figure*}
 
 Our data test only the last stage. HIP~2418 and HIP~50787 fit it if their companions are close pairs, and the history then makes a prediction. The pair must be compact to survive in its present orbit. With the stability criterion of \citet{Mardling2001} for aligned orbits, its period is below about 40~d in HIP~2418 and 70~d in HIP~50787. The pair that merged was subject to a similar limit. Infrared spectra could therefore show the lines of two cool dwarfs that move by tens of km~s$^{-1}$ within weeks. Finding them would support the last stage but not prove the merger, because a magnetic star could also form with its field in a triple system. If the companion is instead a compact object, its progenitor was the more massive star and may have transferred mass to the star that is now magnetic. Whether the companions of magnetic stars differ as a class from those of other stars is a question for a larger sample. The ten stars that we decide are not a fair sample of the companions, because the timing decides most easily where the orbit of the center of light is well below the maximum for a single star.
 

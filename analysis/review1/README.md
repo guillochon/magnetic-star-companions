@@ -33,3 +33,22 @@ Sets of `control_sets.py`, with controls of similar number of sectors and error;
 None of 400 choices of random orbits gives a rate as high as the DR4 orbits of the second test. HD 132988 (3256 d) gives half of the mean excess of these sets.
 Without it the rate is 0.17, and for the 68 stars with orbits below 2000 d it is 0.14. The real data give p = 0.0002 without HD 132988 and p = 0.0004 for those 68 stars
 (`long_orbits.py`); their excess of 25.0 is not reached in 2000 sets. All sets share 101 control stars, so they are not independent.
+
+## Calculations for the second review
+
+| Script | Question | Result |
+|---|---|---|
+| `sign_uncertainty.py` | velocity test with uncertain signs from timing | 0.08 wrong signs expected; p = 0.0028, below 0.0041 in 97.5% of draws |
+| `window_pairs.py`, `window_sets.py` | group tests with control timing in matched observing windows | see below |
+
+`window_sets.py`, 2000 sets, DR4 orbits: rate of p <= 0.05 and number of sets that reach the observed excess (34.1 and 28.7).
+
+| Choice of the control stars | epochs matched within 120 d (median; 84, 57 stars) | 84 stars (second test) | 57 stars (fourth test) |
+|---|---|---|---|
+| similar number of sectors and error, as above | 0.33, 0.25 | 0.34, 0 sets | 0.02, 0 sets |
+| also similar time span and epochs | 0.80, 0.75 | 0.05, 0 sets | 0.14, 0 sets |
+| own window of the star | 0.86, 0.83 | 0.04, 0 sets | 0.04, 0 sets |
+
+With random orbits the rates are 0.04-0.06, and with the signal added they are 1. The first row repeats the table above with other random numbers (there 1 of 2000 for the
+second test). The control stars of the last two rows have smaller errors than the stars with orbits, by a factor of about 1.7-1.8 in the median. One of the 57 stars has no control
+that covers its window and keeps the choice of the second row.
