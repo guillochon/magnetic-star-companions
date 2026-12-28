@@ -24,6 +24,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -159,6 +160,10 @@ def cite_keys() -> list[str]:
 
 
 def norm(value: str) -> str:
+    # Drop accents, written in LaTeX or Unicode, so that both spellings compare equal.
+    value = re.sub(r"\\[`'\"^~=.]|\\[uvHckr](?![a-zA-Z])", "", value)
+    value = re.sub(r"\\i(?![a-zA-Z])", "i", value)
+    value = "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
     value = re.sub(r"\\[a-zA-Z]+", "", value)
     value = re.sub(r"[{}$~\\]", "", value).lower()
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", value).split())

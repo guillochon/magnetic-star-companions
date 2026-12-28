@@ -68,6 +68,7 @@ include = [
     "analysis/rematch/*",
     "analysis/replication/*",
     "analysis/replication/timing/*",
+    "analysis/review1/*",
     "analysis/scripts/*",
     "analysis/timing/*",
     "util/build.py",

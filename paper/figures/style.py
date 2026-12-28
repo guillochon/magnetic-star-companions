@@ -37,6 +37,7 @@ COLUMN, PAGE = WIDTHS.get(JOURNAL, (3.5, 7.1))
 # Okabe & Ito (2008) colorblind-safe palette, in the order series should use it.
 INK = "#222222"  # data, the primary series
 PALETTE = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442"]
+FIELD = "#7B2D8E"  # magnetic field lines in schematics
 MUTED = "#7a7a7a"  # windows, references, de-emphasized series
 
 FONT_SIZE = 8

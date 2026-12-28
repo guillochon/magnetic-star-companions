@@ -23,3 +23,5 @@ The binned light curves are in `lightcurves/` on the author's computer only (82 
 `late/` is the prediction test on TESS sectors 100-111: `PLAN.md`, `RESULTS.md`, `ingest.py`, `merge.py` (then `scripts/timing.py`), `checks.py`, `test.py`. It also holds the joint fit used in the paper, the velocities of two new stars and the test of the Gaia photometry.
 
 `companions/` compares the size of the delay with the DR4 orbit and the light of each system to find the mass and light of the companion: `PLAN.md`, `RESULTS.md`, `companions.py`, `checks.py`, `heavy.py` (the four heaviest), then `figdata.py`, which writes `paper/tab_companions.tex`, `paper/tab_heavy.tex` and the figure data.
+
+`review1/` holds the calculations made for the first review: finer calibration of the group tests, the group tests with real control timing, the clock of sectors 87-99, and HD 64369 with a drifting rotation period.
