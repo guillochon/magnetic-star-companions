@@ -1,0 +1,7 @@
+timed 57 eligible 2 {'Orbital': 2} sectors 6.0 median expected error of k 0.14
+            Name     type   Prot      Porb  n  med_err     pred      k     ek    chi0   chi1      p
+45  Renson 35520  Orbital  1.272  2010.434  6   79.039  514.274  2.255  0.106  114.17  0.171  0.006
+47  Renson 51500  Orbital  0.861  1548.249  6  105.146  381.155  2.028  0.176   33.33  0.249  0.049
+PRIMARY n=2 Fisher p=0.00267 PASSED | median |k| 2.14 | p without one star: 0.0059-0.049
+orbits with velocities: k > 0 in 0 of 0 | with |k| > 2 errors: 0 positive, 0 negative
+old and new together 20 p=2.93e-08

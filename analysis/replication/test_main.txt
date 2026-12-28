@@ -1,0 +1,3 @@
+SECONDARY 57 stars Lambda 31.93, random median 3.24, 95% 11.61, p=0.0002
+largest [('Renson 640', np.float64(6.3)), ('Renson 25844', np.float64(4.5)), ('Renson 57500', np.float64(1.7)), ('Renson 53550', np.float64(-0.6)), ('Gaia DR2 2079071931443788672', np.float64(4.1))] | without them p = 0.001799640071985603
+smallest [('Renson 42930', np.float64(-0.2)), ('Renson 21090', np.float64(-0.2)), ('TYC 2406-1980-1', np.float64(-0.3))]

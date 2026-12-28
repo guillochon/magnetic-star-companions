@@ -1,0 +1,4 @@
+faint star   injected   63  true kind wrongly excluded   0  called a candidate   0
+bright star  injected   42  true kind wrongly excluded   1  called a candidate   0
+no light     injected   62  true kind wrongly excluded   0  called a candidate   1
+faint pair   injected   63  true kind wrongly excluded   0  called a candidate   0

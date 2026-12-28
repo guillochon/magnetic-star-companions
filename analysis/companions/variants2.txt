@@ -1,0 +1,24 @@
+kinds left: F faint star, B bright star, N no light, f faint pair, b bright pair
+                    M1 -15% AG +0.2
+Name                               
+J191430.53+402714.1    FBNf    FBNf
+HD 102454               FNf     FNf
+J192135.14+440302.4     FNf     FNf
+TYC 3161-135-1         FBNf    FBNf
+HD 151199               FNf     FNf
+HD 213871               FNf     FNf
+HD 63728                FNf     FNf
+HD 82917                FNf     FNf
+HD 248784               FNf     FNf
+HD 100956             FBNfb   FBNfb
+BD-14 1598              FNf     FNf
+HD 80485               FBNf    FBNf
+BD-21 2641              FNf     FNf
+HD 94111              FBNfb   FBNfb
+HD 51790               FBNf    FBNf
+HD 53695                FNf     FNf
+HD 69193                Nfb     Nfb
+HD 70123               FBNf    FBNf
+Renson 35520              B       B
+Renson 57500           FBNf    FBNf
+Renson 51500              B       B

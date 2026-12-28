@@ -1,0 +1,208 @@
+stars 162 M1 from DR4 161 scatter of the fit (dex) 0.064
+                   Name    M1 M1src  a0_au      k    k16    k84     chi  no light m
+0   J191430.53+402714.1  2.88   DR4   0.36   0.81   0.59   1.02    0.50        1.00
+1             HD 102454  2.81   DR4   1.11   0.98   0.87   1.10    0.35        1.03
+2   J192135.14+440302.4  2.56   DR4   0.68   0.99   0.95   1.02    0.33        0.57
+3        TYC 3161-135-1  2.72   DR4   0.56   0.84   0.38   1.31    0.11        0.97
+4             HD 151199  2.06   DR4   0.22   0.94   0.62   1.25    0.18        0.38
+5             HD 213871  3.00   DR4   0.79   0.91   0.67   1.16    0.04        0.73
+6              HD 63728  2.01   DR4   0.28   1.05   0.89   1.21    0.15        0.19
+7              HD 75293  2.61   DR4   0.39  10.68  10.44  11.67   23.53        0.61
+8              HD 82917  2.74   DR4   0.91   1.05   0.84   1.28    1.05        0.56
+9             HD 248784  3.16   DR4   0.40   1.07   0.96   1.20    0.25        0.91
+10            HD 100956  2.71   DR4   1.49   1.94   1.31   3.00    0.52        1.11
+11            HD 210071  3.32   DR4   0.35   1.87   1.79   1.94    6.28        0.86
+12             HD 63204  2.73   DR4   0.69   0.95   0.95   0.95  204.81        0.56
+13           BD-14 1598  2.13   DR4   0.43   0.80   0.65   0.95    0.19        0.60
+14             HD 80485  2.48   DR4   1.05   1.18   1.10   1.27    1.59        0.99
+15           BD-21 2641  2.12   DR4   0.28   1.14   0.87   1.45    1.19        0.47
+16             HD 94111  2.13   DR4   0.95   1.23   0.90   1.57    0.11        0.95
+17             HD 87087  2.17   DR4   1.62   1.58   1.17   1.99    5.94        0.95
+18             HD 81877  2.44   DR4   0.68   0.77   0.54   1.01    4.38        0.61
+19             HD 51790  3.91   DR4   1.20   1.41   1.11   1.74    0.81        0.97
+20             HD 53695  3.59   DR4   0.64   0.88   0.74   1.10    0.15        0.62
+21             HD 69193  3.02   DR4   2.06   1.47   1.17   1.80    0.70        2.12
+22             HD 70123  2.38   DR4   1.32   0.81   0.59   1.02    0.38        0.98
+23         Renson 35520  2.56   DR4   1.07   2.20   2.07   2.33    0.15        0.77
+24         Renson 57500  2.87   DR4   0.91   0.95   0.52   1.38    0.38        0.96
+25         Renson 51500  2.07   DR4   0.81   2.03   1.85   2.20    0.25        0.59
+
+J191430.53+402714.1: |k| 0.81 (0.59-1.02)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.09 of draws  M2 1.09 (0.95-1.13)  light 0.034  k 1.13  p 0.1463
+   bright star  in 0.09 of draws  M2 1.33 (1.19-1.50)  light 0.095  k 1.37  p 0.0282
+   no light     in 1.00 of draws  M2 1.00 (0.94-1.06)  light 0.000  k 1.00  p 0.3651
+   faint pair   in 1.00 of draws  M2 1.01 (0.94-1.07)  light 0.002  k 1.01  p 0.3498
+   bright pair  in 1.00 of draws  M2 2.68 (2.41-2.97)  light 0.272  k 2.17  p 0.0000
+
+HD 102454: |k| 0.98 (0.87-1.10)  ->  left: faint star, no light, faint pair
+   faint star   in 0.86 of draws  M2 1.11 (1.02-1.24)  light 0.019  k 1.07  p 0.4539
+   bright star  in 0.83 of draws  M2 1.85 (1.77-1.97)  light 0.157  k 1.62  p 0.0025
+   no light     in 1.00 of draws  M2 1.03 (0.97-1.10)  light 0.000  k 1.00  p 0.8967
+   faint pair   in 1.00 of draws  M2 1.04 (0.97-1.10)  light 0.001  k 1.00  p 0.8803
+   bright pair  in 0.99 of draws  M2 3.75 (3.66-3.99)  light 0.376  k 2.66  p 0.0000
+
+J192135.14+440302.4: |k| 0.99 (0.95-1.02)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.57 (0.53-0.61)  light 0.001  k 1.00  p 0.6475
+   bright star  in 0.95 of draws  M2 1.87 (1.83-1.99)  light 0.282  k 2.73  p 0.0000
+   no light     in 1.00 of draws  M2 0.57 (0.53-0.60)  light 0.000  k 1.00  p 0.7273
+   faint pair   in 1.00 of draws  M2 0.57 (0.53-0.61)  light 0.000  k 1.00  p 0.7108
+   bright pair  in 0.99 of draws  M2 3.70 (3.55-3.92)  light 0.484  k 4.26  p 0.0000
+
+TYC 3161-135-1: |k| 0.84 (0.38-1.31)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.52 of draws  M2 1.05 (0.93-1.13)  light 0.024  k 1.09  p 0.6021
+   bright star  in 0.52 of draws  M2 1.50 (1.31-1.84)  light 0.138  k 1.54  p 0.1845
+   no light     in 1.00 of draws  M2 0.97 (0.91-1.03)  light 0.000  k 1.00  p 0.7313
+   faint pair   in 1.00 of draws  M2 0.98 (0.91-1.03)  light 0.001  k 1.00  p 0.7255
+   bright pair  in 1.00 of draws  M2 3.42 (2.91-3.67)  light 0.348  k 2.51  p 0.0017
+
+HD 151199: |k| 0.94 (0.62-1.25)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.38 (0.35-0.40)  light 0.000  k 1.00  p 0.8326
+   bright star  in 0.85 of draws  M2 1.62 (1.45-1.83)  light 0.327  k 3.33  p 0.0000
+   no light     in 1.00 of draws  M2 0.38 (0.35-0.40)  light 0.000  k 1.00  p 0.8392
+   faint pair   in 1.00 of draws  M2 0.38 (0.35-0.40)  light 0.000  k 1.00  p 0.8378
+   bright pair  in 0.92 of draws  M2 2.98 (2.75-3.50)  light 0.514  k 5.08  p 0.0000
+
+HD 213871: |k| 0.91 (0.67-1.16)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.74 (0.68-0.78)  light 0.002  k 1.01  p 0.6901
+   bright star  in 0.95 of draws  M2 1.95 (1.84-2.09)  light 0.230  k 2.29  p 0.0000
+   no light     in 1.00 of draws  M2 0.73 (0.67-0.77)  light 0.000  k 1.00  p 0.7273
+   faint pair   in 1.00 of draws  M2 0.73 (0.68-0.77)  light 0.000  k 1.00  p 0.7241
+   bright pair  in 0.99 of draws  M2 3.90 (3.68-4.07)  light 0.438  k 3.72  p 0.0000
+
+HD 63728: |k| 1.05 (0.89-1.21)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.19 (0.18-0.21)  light 0.000  k 1.00  p 0.7729
+   bright star  in 0.71 of draws  M2 1.83 (1.74-1.92)  light 0.426  k 6.46  p 0.0000
+   no light     in 1.00 of draws  M2 0.19 (0.18-0.21)  light 0.000  k 1.00  p 0.7692
+   faint pair   in 1.00 of draws  M2 0.19 (0.18-0.21)  light 0.000  k 1.00  p 0.7696
+   bright pair  in 0.83 of draws  M2 3.49 (2.98-3.67)  light 0.608  k 9.69  p 0.0000
+
+HD 75293: |k| 10.68 (10.44-11.67)  ->  orbit does not fit the timing
+   faint star   in 1.00 of draws  M2 0.61 (0.57-0.66)  light 0.001  k 1.01  p 0.0000
+   bright star  in 0.96 of draws  M2 1.86 (1.82-1.99)  light 0.267  k 2.55  p 0.0000
+   no light     in 1.00 of draws  M2 0.61 (0.57-0.65)  light 0.000  k 1.00  p 0.0000
+   faint pair   in 1.00 of draws  M2 0.61 (0.57-0.66)  light 0.000  k 1.00  p 0.0000
+   bright pair  in 0.99 of draws  M2 3.70 (3.55-3.92)  light 0.470  k 4.01  p 0.0000
+
+HD 82917: |k| 1.05 (0.84-1.28)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.56 (0.51-0.60)  light 0.001  k 1.00  p 0.8220
+   bright star  in 0.97 of draws  M2 1.85 (1.76-1.96)  light 0.269  k 2.74  p 0.0000
+   no light     in 1.00 of draws  M2 0.56 (0.51-0.60)  light 0.000  k 1.00  p 0.8043
+   faint pair   in 1.00 of draws  M2 0.56 (0.51-0.60)  light 0.000  k 1.00  p 0.8094
+   bright pair  in 0.99 of draws  M2 3.67 (3.47-3.87)  light 0.469  k 4.29  p 0.0000
+
+HD 248784: |k| 1.07 (0.96-1.20)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.97 of draws  M2 0.95 (0.86-1.07)  light 0.008  k 1.04  p 0.8174
+   bright star  in 0.95 of draws  M2 1.87 (1.83-2.03)  light 0.178  k 1.85  p 0.0038
+   no light     in 1.00 of draws  M2 0.91 (0.84-0.99)  light 0.000  k 1.00  p 0.5296
+   faint pair   in 1.00 of draws  M2 0.92 (0.84-0.99)  light 0.000  k 1.00  p 0.5368
+   bright pair  in 0.99 of draws  M2 3.90 (3.68-4.09)  light 0.392  k 3.07  p 0.0000
+
+HD 100956: |k| 1.94 (1.31-3.00)  ->  left: faint star, bright star, no light, faint pair, bright pair
+   faint star   in 0.97 of draws  M2 1.16 (1.03-1.38)  light 0.013  k 1.04  p 0.1434
+   bright star  in 0.57 of draws  M2 1.97 (1.85-2.30)  light 0.155  k 1.57  p 0.5673
+   no light     in 1.00 of draws  M2 1.11 (1.00-1.25)  light 0.000  k 1.00  p 0.1050
+   faint pair   in 1.00 of draws  M2 1.11 (1.00-1.25)  light 0.000  k 1.00  p 0.1060
+   bright pair  in 0.67 of draws  M2 4.22 (3.94-5.09)  light 0.399  k 2.66  p 0.3843
+
+HD 210071: |k| 1.87 (1.79-1.94)  ->  orbit does not fit the timing
+   faint star   in 0.99 of draws  M2 0.89 (0.82-0.97)  light 0.006  k 1.03  p 0.0000
+   bright star  in 0.98 of draws  M2 1.85 (1.77-1.98)  light 0.179  k 1.93  p 0.7419
+   no light     in 1.00 of draws  M2 0.86 (0.80-0.91)  light 0.000  k 1.00  p 0.0000
+   faint pair   in 1.00 of draws  M2 0.86 (0.80-0.91)  light 0.000  k 1.00  p 0.0000
+   bright pair  in 1.00 of draws  M2 3.73 (3.65-3.97)  light 0.389  k 3.22  p 0.0000
+
+HD 63204: |k| 0.95 (0.95-0.95)  ->  orbit does not fit the timing
+   faint star   in 1.00 of draws  M2 0.57 (0.51-0.60)  light 0.001  k 1.00  p 0.0000
+   bright star  in 0.96 of draws  M2 1.84 (1.67-1.95)  light 0.262  k 2.66  p 0.0000
+   no light     in 1.00 of draws  M2 0.56 (0.51-0.60)  light 0.000  k 1.00  p 0.0000
+   faint pair   in 1.00 of draws  M2 0.57 (0.51-0.60)  light 0.000  k 1.00  p 0.0000
+   bright pair  in 0.98 of draws  M2 3.64 (3.16-3.72)  light 0.461  k 4.16  p 0.0000
+
+BD-14 1598: |k| 0.80 (0.65-0.95)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.61 (0.56-0.65)  light 0.002  k 1.01  p 0.1625
+   bright star  in 0.92 of draws  M2 1.57 (1.39-1.83)  light 0.245  k 2.20  p 0.0000
+   no light     in 1.00 of draws  M2 0.60 (0.56-0.65)  light 0.000  k 1.00  p 0.1809
+   faint pair   in 1.00 of draws  M2 0.60 (0.56-0.65)  light 0.000  k 1.00  p 0.1773
+   bright pair  in 0.95 of draws  M2 3.05 (2.83-3.55)  light 0.449  k 3.44  p 0.0000
+
+HD 80485: |k| 1.18 (1.10-1.27)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.77 of draws  M2 1.07 (0.96-1.15)  light 0.020  k 1.07  p 0.2872
+   bright star  in 0.74 of draws  M2 1.83 (1.48-1.88)  light 0.166  k 1.62  p 0.0644
+   no light     in 1.00 of draws  M2 0.99 (0.92-1.05)  light 0.000  k 1.00  p 0.0298
+   faint pair   in 1.00 of draws  M2 0.99 (0.92-1.05)  light 0.001  k 1.00  p 0.0320
+   bright pair  in 0.98 of draws  M2 3.67 (3.46-3.88)  light 0.382  k 2.57  p 0.0000
+
+BD-21 2641: |k| 1.14 (0.87-1.45)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.47 (0.43-0.52)  light 0.000  k 1.00  p 0.6156
+   bright star  in 0.61 of draws  M2 1.95 (1.85-2.02)  light 0.335  k 3.09  p 0.0002
+   no light     in 1.00 of draws  M2 0.47 (0.43-0.52)  light 0.000  k 1.00  p 0.6109
+   faint pair   in 1.00 of draws  M2 0.47 (0.43-0.52)  light 0.000  k 1.00  p 0.6120
+   bright pair  in 0.75 of draws  M2 3.72 (3.66-3.95)  light 0.536  k 4.75  p 0.0000
+
+HD 94111: |k| 1.23 (0.90-1.57)  ->  left: faint star, bright star, no light, faint pair, bright pair
+   faint star   in 0.19 of draws  M2 1.03 (0.92-1.12)  light 0.033  k 1.11  p 0.7292
+   bright star  in 0.18 of draws  M2 1.31 (1.19-1.48)  light 0.109  k 1.36  p 0.7020
+   no light     in 1.00 of draws  M2 0.95 (0.89-1.00)  light 0.000  k 1.00  p 0.4948
+   faint pair   in 1.00 of draws  M2 0.96 (0.90-1.01)  light 0.002  k 1.01  p 0.5041
+   bright pair  in 0.99 of draws  M2 2.68 (2.41-2.96)  light 0.312  k 2.15  p 0.0140
+
+HD 87087: |k| 1.58 (1.17-1.99)  ->  orbit does not fit the timing
+   faint star   in 0.66 of draws  M2 1.00 (0.89-1.12)  light 0.020  k 1.07  p 0.2276
+   bright star  in 0.61 of draws  M2 1.75 (1.34-1.84)  light 0.162  k 1.56  p 0.9452
+   no light     in 1.00 of draws  M2 0.95 (0.87-1.04)  light 0.000  k 1.00  p 0.1557
+   faint pair   in 1.00 of draws  M2 0.95 (0.87-1.04)  light 0.001  k 1.00  p 0.1574
+   bright pair  in 0.96 of draws  M2 3.49 (2.94-3.67)  light 0.377  k 2.45  p 0.0725
+
+HD 81877: |k| 0.77 (0.54-1.01)  ->  orbit does not fit the timing
+   faint star   in 1.00 of draws  M2 0.62 (0.56-0.66)  light 0.001  k 1.00  p 0.3266
+   bright star  in 0.82 of draws  M2 1.95 (1.84-2.02)  light 0.280  k 2.55  p 0.0000
+   no light     in 1.00 of draws  M2 0.61 (0.56-0.65)  light 0.000  k 1.00  p 0.3390
+   faint pair   in 1.00 of draws  M2 0.61 (0.56-0.65)  light 0.000  k 1.00  p 0.3369
+   bright pair  in 0.90 of draws  M2 3.73 (3.66-3.96)  light 0.486  k 4.01  p 0.0000
+
+HD 51790: |k| 1.41 (1.11-1.74)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.91 of draws  M2 1.02 (0.88-1.14)  light 0.010  k 1.05  p 0.2532
+   bright star  in 0.89 of draws  M2 1.86 (1.82-2.02)  light 0.149  k 1.79  p 0.3563
+   no light     in 1.00 of draws  M2 0.97 (0.86-1.05)  light 0.000  k 1.00  p 0.1618
+   faint pair   in 1.00 of draws  M2 0.97 (0.87-1.05)  light 0.000  k 1.00  p 0.1639
+   bright pair  in 0.99 of draws  M2 3.90 (3.68-4.12)  light 0.355  k 3.06  p 0.0005
+
+HD 53695: |k| 0.88 (0.74-1.10)  ->  left: faint star, no light, faint pair
+   faint star   in 1.00 of draws  M2 0.62 (0.58-0.67)  light 0.001  k 1.00  p 0.5374
+   bright star  in 0.95 of draws  M2 2.06 (1.95-2.75)  light 0.256  k 2.89  p 0.0000
+   no light     in 1.00 of draws  M2 0.62 (0.57-0.66)  light 0.000  k 1.00  p 0.5515
+   faint pair   in 1.00 of draws  M2 0.62 (0.58-0.66)  light 0.000  k 1.00  p 0.5487
+   bright pair  in 0.99 of draws  M2 4.03 (3.88-4.90)  light 0.450  k 4.69  p 0.0000
+
+HD 69193: |k| 1.47 (1.17-1.80)  ->  left: no light, faint pair, bright pair
+   no light     in 1.00 of draws  M2 2.12 (1.99-2.23)  light 0.000  k 1.00  p 0.1030
+   faint pair   in 0.76 of draws  M2 2.28 (2.11-2.55)  light 0.028  k 1.07  p 0.1908
+   bright pair  in 0.76 of draws  M2 3.68 (3.00-3.90)  light 0.184  k 1.48  p 0.9865
+
+HD 70123: |k| 0.81 (0.59-1.02)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.54 of draws  M2 1.07 (0.96-1.14)  light 0.026  k 1.09  p 0.2127
+   bright star  in 0.53 of draws  M2 1.75 (1.34-1.84)  light 0.150  k 1.54  p 0.0114
+   no light     in 1.00 of draws  M2 0.98 (0.92-1.04)  light 0.000  k 1.00  p 0.3759
+   faint pair   in 1.00 of draws  M2 0.99 (0.92-1.05)  light 0.001  k 1.00  p 0.3662
+   bright pair  in 0.99 of draws  M2 3.49 (2.93-3.67)  light 0.363  k 2.44  p 0.0000
+
+Renson 35520: |k| 2.20 (2.07-2.33)  ->  left: bright star
+   faint star   in 1.00 of draws  M2 0.78 (0.70-0.84)  light 0.003  k 1.01  p 0.0000
+   bright star  in 0.84 of draws  M2 1.94 (1.83-2.02)  light 0.232  k 2.10  p 0.6215
+   no light     in 1.00 of draws  M2 0.77 (0.69-0.82)  light 0.000  k 1.00  p 0.0000
+   faint pair   in 1.00 of draws  M2 0.77 (0.69-0.82)  light 0.000  k 1.00  p 0.0000
+   bright pair  in 0.90 of draws  M2 3.87 (3.67-4.00)  light 0.445  k 3.36  p 0.0000
+
+Renson 57500: |k| 0.95 (0.52-1.38)  ->  left: faint star, bright star, no light, faint pair
+   faint star   in 0.73 of draws  M2 1.04 (0.94-1.12)  light 0.020  k 1.08  p 0.7605
+   bright star  in 0.73 of draws  M2 1.82 (1.46-1.85)  light 0.155  k 1.65  p 0.1705
+   no light     in 1.00 of draws  M2 0.96 (0.90-1.02)  light 0.000  k 1.00  p 0.9035
+   faint pair   in 1.00 of draws  M2 0.97 (0.91-1.02)  light 0.001  k 1.00  p 0.8975
+   bright pair  in 1.00 of draws  M2 3.65 (3.12-3.72)  light 0.366  k 2.67  p 0.0005
+
+Renson 51500: |k| 2.03 (1.85-2.20)  ->  left: bright star
+   faint star   in 1.00 of draws  M2 0.60 (0.56-0.64)  light 0.002  k 1.01  p 0.0000
+   bright star  in 0.93 of draws  M2 1.47 (1.31-1.76)  light 0.229  k 2.11  p 0.7530
+   no light     in 1.00 of draws  M2 0.59 (0.55-0.63)  light 0.000  k 1.00  p 0.0000
+   faint pair   in 1.00 of draws  M2 0.59 (0.55-0.63)  light 0.000  k 1.00  p 0.0000
+   bright pair  in 0.96 of draws  M2 2.93 (2.66-3.37)  light 0.438  k 3.37  p 0.0000

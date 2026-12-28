@@ -1,0 +1,2 @@
+TYC 9244-433-1   n=54 vbroad 168 | shift p=0.0115 | extra change: 0.92 vs random median 1.07 95% 1.52 p=0.7410
+TYC 2660-164-1   n=47 vbroad 148 | shift p=0.4960 | extra change: 1.82 vs random median 1.40 95% 2.06 p=0.2430

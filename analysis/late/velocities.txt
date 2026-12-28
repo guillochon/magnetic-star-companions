@@ -1,0 +1,12 @@
+
+ 5847573857295847040 P_orb 2010 ecc 0.48 DR4 velocities 54 span 1951.0 median error 1.72 sd 4.76
+DR4 velocities: k_RV 0.98 +- 0.10, predicted half-range 6.28 km/s for k=1, scatter 2.43
+own velocities (847.2, 868.8) 54 k_RV 0.92 +- 0.11 scatter 2.27
+own velocities (847.2, 857.5) 54 k_RV 1.09 +- 0.23 scatter 6.19
+own velocities (857.5, 868.8) 54 k_RV 0.90 +- 0.15 scatter 4.21
+
+ 2035017940833681792 P_orb 1548 ecc 0.20 DR4 velocities 47 span 1898.0 median error 3.0 sd 4.13
+DR4 velocities: k_RV -0.16 +- 0.15, predicted half-range 5.47 km/s for k=1, scatter 4.22
+own velocities (847.2, 868.8) 47 k_RV -0.06 +- 0.16 scatter 4.28
+own velocities (847.2, 857.5) 47 k_RV -0.75 +- 0.23 scatter 6.93
+own velocities (857.5, 868.8) 47 k_RV 0.29 +- 0.21 scatter 6.02

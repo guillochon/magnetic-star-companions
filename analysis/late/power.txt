@@ -1,0 +1,2 @@
+70 stars 164 late sectors signal passes 0.95 median p 0.01
+70 stars 164 late sectors no signal passes 0.0 median p 0.56

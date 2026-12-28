@@ -1,0 +1,415 @@
+%% ap-star-clock: Weighing the Companions of Magnetic Stars with Rotation Timing and Gaia DR4 Orbits
+%% AAS Journals (ApJ, ApJL, ApJS, AJ, PSJ, RNAAS): AASTeX 7.0.1, aastex701.cls.
+%% One source, two typesettings, each built by a three-line wrapper that sets \papermode:
+%%   submit.tex   -> submit.pdf    single column, easy to referee and to read on screen
+%%   preprint.tex -> preprint.pdf  two columns, close to the published article; this goes to arXiv
+%% Build both:  cd paper && latexmk -pdf
+%% arXiv:       python util/arxiv_zip.py
+\providecommand{\papermode}{submit}
+\newif\iftwocol
+\def\pmpreprint{preprint}\edef\pmgiven{\papermode}
+\ifx\pmpreprint\pmgiven \twocoltrue \fi
+\iftwocol
+  \documentclass[twocolumn]{aastex701}
+\else
+  \documentclass{aastex701}
+\fi
+
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+% Paper-wide macros, the ADS journal abbreviations, and the theorem environments.
+\input{macros}
+
+% Keep short inline math on one line in the single-column layout. A long formula that
+% must break is wrapped as {\relpenalty=200 $...$}. Two columns keep TeX's defaults.
+\iftwocol
+  \emergencystretch=3em
+\else
+  \relpenalty=10000
+  \binoppenalty=10000
+  \emergencystretch=1em
+\fi
+
+\shorttitle{Companions of magnetic stars}
+\shortauthors{Guillochon}
+
+\begin{document}
+
+\title{Weighing the Companions of Magnetic Stars with Rotation Timing and Gaia DR4 Orbits}
+
+\author{James Guillochon}
+\affiliation{Independent Researcher}
+\email{guillochon@gmail.com}
+
+% The abstract is primitive TeX on purpose: arXiv and the journal take it as pasted text.
+\begin{abstract}
+The orbit of an unresolved Gaia binary usually allows two companions, one faint and light, the other bright and heavy, because Gaia follows the center of light rather than either star. We show that a stellar clock can separate them. Magnetic chemically peculiar (Ap/Bp) stars repeat their brightness steadily as they rotate. As such a star orbits, its signal arrives early or late, and the delay gives the star's own motion. We compare rotation timing from TESS with orbits from Gaia Data Release 4 (DR4). In tests fixed in advance, 18 stars follow their orbits as a group ($p = 7.5\times10^{-7}$), and so do 57 new stars ($p < 0.0025$). Of 21 stars with well-measured delays, eight have faint companions of 0.2-0.7 $M_\odot$, two have bright ones of about 1.5 and 1.9 $M_\odot$, and the others are undecided. In four of 162 orbits, the companion is too heavy for its light to be a single main-sequence star. For two of these, HIP 2418 and HIP 50787, timing and Gaia velocities agree that the companion gives little light, the masses are about 1.9 and 1.4 $M_\odot$. Each is either a close pair of dwarfs or a compact object, such as a neutron star, and our data cannot decide between them. Timing also shows which side of an orbit is nearer and extends orbits beyond Gaia: an 18-23 yr orbit fits HD 64369. Such companion masses can test how magnetic stars form.
+\end{abstract}
+
+\keywords{Chemically peculiar stars (226) --- Binary stars (154) --- Stellar rotation (1629) --- Astrometric binary stars (79) --- Light curves (918)}
+
+%% ---- BODY ----
+%% Everything between the BODY markers is journal-independent: util/new_paper.py --switch
+%% carries it to another journal class unchanged. Keep class-specific markup out of it.
+
+\section{Introduction}
+\label{sec:intro}
+
+Most of what we know about the masses of stars comes from binaries. Gaia Data Release 4 (DR4) provides astrometric orbits for large numbers of them \citep{GaiaDR42026, Arenou2026}, and such orbits have already revealed dormant black holes \citep{ElBadry2023}. In most of these binaries, however, Gaia does not separate the two stars. It measures the motion of their center of light, and this motion has two explanations. A faint companion of low mass moves the brighter star a little, and the center of light moves with it. A bright companion of high mass moves the brighter star much more, but its own light pulls the center of light back. The two cases can have the same orbit on the sky \citep{Shahaf2019}. For the ten stars that we decide in this paper, the lower and upper limits on the companion mass in the DR4 tables differ by factors of 4 to 13.
+
+A clock on one of the stars removes this ambiguity. A clock that orbits a companion appears to run early and late as its distance from us changes, and the size of the delay gives the motion of that star alone. The ratio of the delay to the orbit of the center of light then gives the light of the companion, and the two together give its mass. The delay has led to some of the most important discoveries in astronomy. The timing of pulsars revealed the first binary pulsar \citep{Hulse1975} and the first planets known outside the solar system \citep{Wolszczan1992}. The timing of stellar pulsations has uncovered hundreds of companions of ordinary stars, white dwarfs among them, from brightness measurements alone \citep{Shibahashi2012, Murphy2014, Murphy2018}. The method needs a star that keeps time for years to within the few minutes or less that typical orbits require.
+
+Rotation can also be a clock. In most stars it is a poor one, because spots appear, drift and fade, but a stable, large-scale magnetic field can hold the surface pattern in place. The delay has been measured in the rotation of a few magnetic stars. The accreting white dwarf in the cataclysmic variable AE~Aquarii shows it in rapid pulsations \citep{Patterson1979}. \citet{Kochukhov2022} detected it in $\varphi$~Dra, a magnetic chemically peculiar (Ap/Bp) star whose 128~d orbit was already known from radial velocities. \citet{ElBadry2026} timed the 21.7-minute rotation of the magnetic white dwarf that orbits the black hole Gaia~BH27. The delays agree with an orbit from Gaia and ground-based astrometry, with an amplitude $0.94\pm0.03$ times the predicted one. These systems prove the principle one star at a time. They do not show how often rotation is steady enough, because a star in which the method fails is unlikely to be reported.
+
+Ap/Bp stars allow a test on a population. They are main-sequence stars with patches of unusual composition fixed in a stable field, and their brightness repeats with the rotation period \citep{Stibbs1950, Donati2009}. Many of them are bright and have been observed repeatedly from space. They are also difficult targets for spectroscopy, which would otherwise supply the missing information, because many are hot stars with broad lines.
+
+The companions of these stars matter for the origin of their magnetism, which is a long-standing problem. Proposed explanations for the strong fields of some massive and intermediate-mass stars include fields that survive from earlier phases \citep{Braithwaite2004} and stellar mergers \citep{Schneider2019}, and either may connect these stars to magnetic white dwarfs and neutron stars \citep{Ferrario2015}. If a merger made the magnetic star, then its companion today was once the outer star of a triple system. The masses, the orbits and the nature of the companions are therefore evidence \citep{Carrier2002}. An unseen orbit also changes the apparent rotation period. Real changes of period are known in a few of these stars \citep{Pyper1998, Mikulasek2014} and have been attributed to torsional oscillations \citep{Krticka2017, Takahashi2025}, so the two effects must be separated.
+
+In this paper we weigh the companions of Ap/Bp stars. We first test whether the rotation of these stars, as a class, traces their DR4 orbits, because the masses are only as good as the clock. We then use the size of the delay to separate faint companions from bright ones. Section~\ref{sec:data} describes the sample and the correction of time stamps, and Section~\ref{sec:test} the tests and the model of the companions. Section~\ref{sec:results} shows that the clock works, and Section~\ref{sec:companions} gives the companions. Section~\ref{sec:hd64369} combines timing and epoch astrometry for one long-period system. Section~\ref{sec:discussion} discusses what the companions imply, and the uses and limits of the method. \citet{Islam2026} used eclipses for a related test of DR4 orbits.
+
+\section{Data}
+\label{sec:data}
+
+\subsection{Sample}
+
+To weigh a companion in this way, we need a magnetic star with a known rotation period, an orbit from Gaia, and light curves that span years. We merged four catalogs of photometrically variable Ap/Bp stars \citep{Bernhard2015, Hummerich2016, Bernhard2020, LabadieBartz2023}. We kept the 1232 stars with rotation periods of 0.4--8~d and semi-amplitudes of at least 5~mmag, and matched 1229 of them to DR4 by position, taking the source within $5''$ that is closest in brightness. Of these, 251 have at least one entry in the DR4 table of two-body orbits and 138 have an acceleration solution.
+
+We made this match after the timing analysis. The stars that we timed were selected with an earlier match, which used the Gaia DR2 identifiers. It gave only 1124 stars, 18 of them with the wrong source, and found 234 stars with an orbit and 132 with an acceleration. We reduced the light curves of all stars with an orbit or an acceleration in that earlier match, together with 229 stars that we had timed in an exploratory pass. These 508 stars include the control stars, which have no DR4 non-single-star solution. We obtained usable timing for 367 stars; 137 have fewer than four sectors, and four have no coherent rotation signal. Table~\ref{tab:stars} lists the 18 stars that enter the main test (Section~\ref{sec:prereg}).
+
+\begin{table*}[t]
+\centering
+\caption{The 18 eligible stars, in order of the $p$-value of the phase test.}
+\label{tab:stars}
+\footnotesize
+\input{tab_stars}
+
+\smallskip
+\parbox{0.95\textwidth}{\footnotesize Stars marked h are in the holdout. The predicted delay is $a_0\sin i/(\varpi c)$. The errors are $1\sigma$. The last column is the amplitude of the DR4 epoch velocities relative to the same prediction. It should have the same sign as $k$.}
+\end{table*}
+
+The match by position changes none of the 102 orbits of the first two tests. One more timed star, HD~157644, has an orbit in DR4, but it is of the type \texttt{OrbitalPoorlyConstrained}, which we do not accept. It adds two control stars, HD~47144 and HD~109809, and we include them in the counts of Section~\ref{sec:stability}. It also shows that 22 stars with DR4 solutions were not timed. Nine of these have an orbit that meets the criteria of Section~\ref{sec:prereg}. We timed them last, for a third test (Section~\ref{sec:popmethod}). Seven gave usable timing, which brings the number of timed stars with an accepted orbit to 109; the other two have fewer than four usable sectors.
+
+\subsection{New stars for a fourth test}
+\label{sec:newstars}
+
+The stars above come from catalogs of variable stars, and most of the timed ones were used before we designed the later tests. To repeat the test on stars that had never been timed, we turned to two catalogs that are based on spectral types \citep{Renson2009, Hummerich2020}. We took the stars with the peculiarities Si, Sr, Cr or Eu that are not in the first four catalogs, and matched them to DR4 by position. Of these, 227 have an orbit that meets the criteria of Section~\ref{sec:prereg}, and 131 of the 227 have at least four usable TESS sectors.
+
+These catalogs give no rotation periods, so we measured the periods from the TESS light curves, without using the orbits. On the earlier stars, the same procedure gives a period for 379 of 517 light curves. Of these periods, 327 agree with the published value within 1\%, and 39 are twice or half of it. With these periods in place of the published ones, the first test gives $p=3\times10^{-7}$. Of the 131 new stars, 57 have a period of 0.4--8~d and a semi-amplitude of at least 2~mmag. All 57 gave usable timing. With them, the number of timed stars with an accepted orbit is 166. Both of the bright companions that we report in Section~\ref{sec:light} belong to stars of this new sample.
+
+\subsection{Light curves and time stamps}
+
+The Transiting Exoplanet Survey Satellite \citep[TESS;][]{Ricker2015} observed the sample in full-frame images. We used the light curves of the TESS Science Processing Operations Center \citep[SPOC;][]{Jenkins2016, Caldwell2020} and of the Quick-Look Pipeline \citep[QLP;][]{Huang2020}, binned to 30~minutes. From SPOC we used the detrended flux, and from QLP the simple-aperture flux, because the detrending of QLP suppresses signals with periods of days.
+
+The mass of a companion follows from the size of a delay of minutes, so the time stamps must be accurate to much better than that. The time stamps of the two pipelines differ. QLP times are usually late by 1.9~s. In sectors 14, 15 and 80, however, the barycentric correction in the QLP files is wrong by up to 600~s, by an amount that depends on the position of the star. We therefore discarded the QLP times. We rebuilt them from the cadence numbers, using the spacecraft clock given by the SPOC files of the same sector and the light travel time to Earth. The SPOC corrections agree with an independent calculation \citep{Astropy2022} to 0.3~s. Sector 77 contains a clock step of 80.8~s, which we included.
+
+For sectors 87--99 no SPOC product was available for our stars. There, the QLP times of different stars agree on the spacecraft clock to 2.5~s, and we removed only the constant offset. In sectors 100--104 they disagree by up to several hundred seconds, and we dropped those sectors. After these corrections, the median offset between the two pipelines over a whole sector is 3.6~s. Without them, an error of several hundred seconds in a few sectors would exceed most of the orbital signals and make the companion masses meaningless.
+
+\subsection{Later sectors and other photometry}
+\label{sec:late}
+
+After the four tests, we added sectors 100--111, which observed 72 of the 166 stars. A longer time span gives a more precise delay, and therefore a better separation of faint and bright companions. We used the SPOC two-minute light curves where they exist. Otherwise we did aperture photometry on cutouts of the full-frame images. The spacecraft times of the cutouts agree with the start times of the images to 1.5~s in the ten sectors that we checked. The late sectors of 14 control stars agree with the ephemerides from their earlier sectors, with a median difference of $-26$~s and a median error of 181~s.
+
+We also examined the DR4 epoch photometry in the $G$ band. It covers the years before TESS, but its rotation timing is not precise enough. With each star's roughly 100 transits divided into three intervals, the error exceeds half of the predicted delay in all 158 stars with data.
+
+\section{Method}
+\label{sec:test}
+
+The method has two steps. We first test whether the rotation signal arrives early and late as the DR4 orbit predicts. This step rests mainly on the phase of the delay. We then use its size to find the mass and the light of the companion.
+
+\subsection{Rotation timing}
+
+For each star we fitted four harmonics of the rotation period, with a slowly varying baseline, to each half-sector and each pipeline. The star's median light curve serves as the template, and the shift of each segment against it gives an observed-minus-computed time ($O-C$). No orbital information enters this step. We averaged the halves and the pipelines to one value per sector. The error is the larger of the formal error and half of the star's median disagreement between half-sectors. It is conservative for most stars.
+
+\subsection{Predicted delay}
+
+For an orbit with period $P_{\rm orb}$, eccentricity $e$, inclination $i$, argument of periastron $\omega$ and photocenter semi-major axis $a_0$ at parallax $\varpi$, the delay is
+\begin{equation}
+\Delta t = k\,\frac{a_0 \sin i}{\varpi\, c}\,\frac{1-e^2}{1+e\cos\nu}\,\sin(\nu+\omega) ,
+\label{eq:delay}
+\end{equation}
+where $\nu$ is the true anomaly. A positive delay means that the star is farther away. The factor $k$ is the only free parameter besides a linear ephemeris. If the variable star produces all of the light, $|k|=1$. If the companion contributes light, the photocenter moves less than the star does, and $|k|>1$. The sign of $k$ is free for a purely astrometric orbit. It says which of the two mirror orbits is real. The size of $k$ says how much light the companion gives (Section~\ref{sec:compmethod}). Figure~\ref{fig:oc} shows the predicted delay of six stars, together with their timing.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/oc.pdf}
+\caption{Rotation timing (points, $1\sigma$ errors) after subtraction of a linear ephemeris, and the delay predicted by the Gaia DR4 orbit (lines). The amplitude of each line is the prediction for a companion without light, $|k|=1$; only its sign was chosen from the timing. In the panels of HD~63728 and HD~80485, the errors of a few poorly measured sectors extend beyond the frame, as does one point of HD~80485 with an error of 570~s.}
+\label{fig:oc}
+\end{figure*}
+
+\subsection{Test fixed in advance}
+\label{sec:prereg}
+
+We wrote down the sample, the cuts, the test and the criterion for continuing before we computed the new timing. This record is a dated file that is distributed with the analysis, not a public registration. Orbits were accepted with DR4 types \texttt{Orbital}, \texttt{AstroSpectroSB1}, \texttt{SB1} or \texttt{SB2} and periods of 15--3500~d. A star is eligible if it has at least six sectors and an expected error on $k$ of at most 0.5, both of which are known without looking at the fitted $k$.
+
+For each eligible star we fitted Equation~(\ref{eq:delay}) and compared the improvement in $\chi^2$ with that of 20,000 orbits that have the same period, eccentricity and amplitude but random periastron time and orientation. The $p$-value is the fraction that fit at least as well. The test uses only the phase and the shape of the signal, not the value of $|k|$. A star with a bright companion can therefore pass it as well as a star with a faint one. We combined the stars with Fisher's method. We required $p<0.05$ for the stars that we had not timed before (the holdout) and $p<0.01$ for all stars without HD~63728, whose agreement we had noticed in the exploratory pass. We made one amendment before any timing was computed, which is the treatment of sectors 77 and 100--104 described above. Everything that we did after the test is labeled as such below.
+
+\subsection{Tests and fit of the full sample}
+\label{sec:popmethod}
+
+The test above leaves out 84 of the 102 timed stars with an accepted orbit, because they have too few sectors or too large an expected error on $k$. We therefore designed a second test for these 84 stars. We wrote it down after we knew the result for the 18 eligible stars, but before we compared the other 84 as a group with their orbits. Fits to 28 of them already existed from the first analysis, and we had looked only at summary medians of those fits.
+
+For each star we computed the likelihood of the timing for two cases: the star follows its DR4 orbit, with $|k|$ drawn from a normal distribution of mean 1 and width 0.1, or it shows no orbital delay. The first case is the delay expected for a companion that gives little light. We averaged the likelihood over 100 orbits drawn from the DR4 errors and correlations, and over both signs of $k$ for astrometric orbits. The noise consists of the scaled timing errors and, for a fraction of the stars, a random walk of the rotation phase. We fixed its parameters with the control stars alone. The statistic $\Lambda$ is the logarithm of the likelihood ratio, summed over the 84 stars. We compared it with 2000 sets in which every orbit has a random periastron time and orientation, and required $p<0.05$.
+
+The third test uses the seven stars that we timed last. We fixed the stars, the statistic and the parameters of the noise before we downloaded their light curves. The test is the same as the second one, with 10,000 random sets. We decided in advance to call a failure inconclusive if the power of the test, estimated from the epochs and the errors, was below 0.5.
+
+The fourth test uses the 57 new stars of Section~\ref{sec:newstars}. We wrote its plan before we downloaded their light curves. The plan was to repeat the first test, with a semi-amplitude limit of 5~mmag that would be lowered to 2~mmag if the power was below 0.8. After the timing, but before any comparison with an orbit, we found that only two of the 57 stars are eligible for the first test, because most have four or five sectors. The power was 0.53. We therefore made $\Lambda$, summed over all 57 stars, the main test. Its power is 0.90. We report the two eligible stars as well.
+
+In simulations without an orbital signal, the $p$-value of this test is slightly too small. We therefore fixed a calibrated $p$-value as the criterion. It is the fraction of 400 simulated data sets without a signal that give a $p$-value as small as the observed one, and we required it to be below 0.05.
+
+The later sectors allow a test by prediction. The sectors before 100 fix the ephemeris of each star and its sign of $k$, and the test asks whether the orbit then predicts the later sectors. The statistic is the gain in $\Lambda$ when the later sectors are added. We compared it with 5000 sets of random orbits and calibrated the $p$-value with 400 simulated data sets, as in the fourth test. We fixed the plan before we looked at the flux of these sectors. The power is 0.95.
+
+Finally, we fitted all 166 stars and 101 control stars together, with the later sectors included for the 166 stars. The controls are those of the earlier match. With the two that the match by position adds, the second test gives the same $p$-value, and the joint fit of the first 102 stars changes by less than its errors. The mean and the scatter of $|k|$, the fraction of stars that follow their orbits, and the properties of the noise are free. Our first version of this model, applied to the first 102 stars, failed, because three stars have residuals of thousands of seconds, which means that the count of rotations between sectors is lost. After seeing this, we added a fraction of stars with a lost count and allowed the scale of the errors to differ between stars. The second test was complete before this change and does not depend on it.
+
+\subsection{Mass and light of the companion}
+\label{sec:compmethod}
+
+The tests above show whether the clock follows the orbit. The size of the delay then gives the companion. Let the magnetic star have mass $M_1$ and the companion mass $M_2$, and let the companion give a share $\beta$ of the total light in the $G$ band. The magnetic star moves by a fraction $B=M_2/(M_1+M_2)$ of the separation of the two stars, and the center of light by $B-\beta$. The size of its orbit, in units that remove the scale of the binary, is
+\begin{equation}
+\mathcal{A} \equiv \frac{a_0}{\varpi}\,M_1^{-1/3}P_{\rm orb}^{-2/3} = \left(1+\frac{M_2}{M_1}\right)^{1/3}(B-\beta) ,
+\label{eq:amrf}
+\end{equation}
+with $a_0/\varpi$ in au, $M_1$ in solar masses and $P_{\rm orb}$ in years. This is the astrometric mass-ratio function of \citet{Shahaf2019}. The delay adds the second relation
+\begin{equation}
+|k| = \frac{B}{B-\beta} .
+\label{eq:ksize}
+\end{equation}
+Main-sequence companions trace a curve in the plane of $\mathcal{A}$ and $|k|$ (Figure~\ref{fig:companions}). For a given $\mathcal{A}$ below about 0.3, the curve has two solutions, a faint star with $|k|\approx1$ and a bright star with a larger $|k|$. We assume that the magnetic star is the brighter of the two.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth,height=0.6\textheight,keepaspectratio]{figures/companions.pdf}
+\caption{Size of the delay relative to the prediction for a dark companion, against the size of the photocenter orbit $\mathcal{A}$ of Equation~(\ref{eq:amrf}). Gray curves show main-sequence companions, as one star (solid) or as a close pair of equal stars (dashed), for primaries of 2, 2.5 (thick) and 3.2~$M_\odot$. A companion without light lies on the dotted line. Error bars are $1\sigma$. Gaia measures only the horizontal position. The timing gives the vertical position, which separates the faint solution on the lower branch from the bright one on the upper branch.}
+\label{fig:companions}
+\end{figure}
+
+We compared each star with five kinds of companion: a faint or a bright main-sequence star, a companion without light, and a faint or a bright pair of equal main-sequence stars in a close orbit. We took $M_1$ from the DR4 table of binary masses, with an error of at least 10\%, and the extinction from Gaia DR3. The light of a companion of given mass follows from the table of main-sequence stars of \citet{Pecaut2013}, in its current online version, with a scatter of 0.3~mag. We lowered $M_1$ to allow for the light of the companion. For each star we drew 20,000 sets of these quantities. The orbits were drawn from the DR4 errors and correlations and weighted by their fit to the timing. For each draw and each kind of companion, we solved Equation~(\ref{eq:amrf}) for $M_2$ and compared the $|k|$ that it predicts with the measured one. We exclude a kind if the two disagree at the $3\sigma$ level ($p<0.0027$), or if fewer than 1\% of the draws have a solution.
+
+We applied this to the 26 stars that are eligible for the first test once the later sectors are included, if their orbit fits the timing with $\chi^2_\nu\le3$. This leaves 21 stars. We wrote down the five kinds and the rule before we computed the masses as a set, but after we knew the timing of all stars, so this part of the work is an exploration and not a blind test. We added the errors of the orbits to $|k|$ after a first pass without them. In 916 simulated systems of known kind, we excluded the true kind in 8. The decisions reported below hold when we change $M_1$ by 15\%, change the extinction by 0.2~mag, or increase the timing errors by half.
+
+\section{Tests of the clock}
+\label{sec:results}
+
+The mass of a companion can be trusted only if the rotation signal follows the orbit. We show here that it does for Ap/Bp stars as a group, on stars and sectors that we had not examined before, and that DR4 velocities support the direction of motion. We weigh the companions in Section~\ref{sec:companions}.
+
+\subsection{Agreement with the DR4 orbits}
+
+Of the 102 stars with an accepted orbit that were timed for this test, 18 are eligible, and 12 of these are in the holdout. The others have too few sectors or signals that are too small. Table~\ref{tab:stars} gives the results for all 18, including the failures. Six of them are shown in Figure~\ref{fig:oc}.
+
+The combined $p$-value is $7.5\times10^{-7}$ for all 18 stars, $2.2\times10^{-5}$ without HD~63728, and $9.9\times10^{-5}$ for the holdout alone. Both criteria are met. To check the calibration, we gave each star the orbits of the other 17. The resulting $p$-values follow a uniform distribution (Figure~\ref{fig:pvalues}). Of 20,000 random assignments of orbits to stars, none gave a combined statistic as large as the true one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pvalues.pdf}
+\caption{Cumulative distribution of the $p$-values of the phase test for the 18 eligible stars with their own DR4 orbits (blue) and with the orbits of the other stars (orange). The latter follow the uniform distribution (dashed), so the test is calibrated.}
+\label{fig:pvalues}
+\end{figure}
+
+The fitted amplitudes, which the test does not use, give separate support. We made this comparison after the test. Under a normal distribution with intrinsic scatter, folded about zero to allow for the free sign, the mean is $|k| = 1.09 \pm 0.09$ and the scatter is about 0.3. HD~63204 and HD~210071 produce most of the scatter. Without them the mean is $1.03\pm0.04$, with a scatter below 0.05, but we chose these two after seeing the result. A value near one is the sign of a companion that gives little light.
+
+\subsection{Variants of the analysis}
+\label{sec:variants}
+
+Table~\ref{tab:robust} shows that the result of the first test does not depend on one pipeline, on one harmonic, or on the sectors that only QLP covers. It also survives a free quadratic term in the ephemeris. The variants that use one pipeline or the second harmonic are less significant where fewer stars are eligible.
+
+\begin{table*}[t]
+\centering
+\caption{Combined $p$-values for variants of the analysis, all made after the main test.}
+\label{tab:robust}
+\footnotesize
+\input{tab_robust}
+
+\smallskip
+\parbox{0.7\textwidth}{\footnotesize $^{\rm a}$ Without HD~63728. $^{\rm b}$ Median. The subscript h marks the holdout.}
+\end{table*}
+
+\subsection{The full sample}
+\label{sec:population}
+
+The 84 stars outside the first test also follow their DR4 orbits. Their statistic is $\Lambda=60.1$, whereas the random orbits give a median of 26.0 and a 95th percentile of 37.5. None of the 2000 random sets reaches the true value, so $p=5\times10^{-4}$, the smallest value that this number of sets allows. Of 400 simulated data sets without an orbital signal, 5\% give $p<0.05$, so the test is calibrated. This is a result for the group: no star contributes more than 5.9 to $\Lambda$, and the data of these stars are too limited to test them singly.
+
+Two checks were made after the test. Without the three stars that have lost the count of rotations, none of 1000 random sets reaches the true value. The same holds when we also remove the five stars that favor their orbits most.
+
+The third test, of the seven stars that we timed last, is inconclusive. It gives $\Lambda=0.6$, equal to the median of the random orbits, and $p=0.52$. These stars have only three to five usable sectors each, and the test has almost no power. Of 60 simulated data sets in which every star follows its orbit, 10\% give $p<0.05$, against 7\% of those without an orbital signal. Two of the seven stars, J004555.55+553553.8 and J052621.99+491939.9, have residuals of thousands of seconds and have probably lost the count of rotations.
+
+The fourth test confirms the result on the 57 new stars. It gives $\Lambda=31.9$, whereas the random orbits give a median of 3.2 and a 95th percentile of 11.6. None of 5000 random sets reaches the true value. None of the 400 simulated data sets without a signal gives so small a $p$-value, so the calibrated value is $p<0.0025$. For comparison, 10\% of these data sets give an uncalibrated $p<0.05$. No star contributes more than 6.3 to $\Lambda$. Without the five stars that favor their orbits most, the uncalibrated value is $p=0.002$. The two stars that are eligible for the first test, TYC~9244-433-1 and TYC~2660-164-1, have $p=0.006$ and $p=0.049$, which combine to $p=0.003$.
+
+The joint fit gives a mean $|k|$ of 1.23 for all 166 stars, with a 95\% credible interval of 1.09--1.39 (Table~\ref{tab:population}). The errors of the DR4 orbits are included. For the 109 stars of the first three tests alone, without the later sectors, the mean is 1.11 (1.01--1.26). In 24 simulated data sets with the first 102 stars, the fit recovered the mean without bias.
+
+A few stars produce most of the excess over one. The two new stars with precise timing both have $|k|$ near two (Section~\ref{sec:light}). Without them, HD~63204 and HD~210071, the mean is 1.07 (0.99--1.17) and the scatter falls from 0.43 to 0.14. We chose these four stars after seeing the result. Most stars are thus consistent with the predicted delay, and a minority have a larger one. This is the pattern expected if most companions are faint and a few are bright.
+
+\begin{table*}[t]
+\centering
+\caption{Joint fit of the timing, for the DR4 orbits and for orbits exchanged between stars.}
+\label{tab:population}
+\footnotesize
+\input{tab_population}
+
+\smallskip
+\parbox{0.8\textwidth}{\footnotesize Values are posterior medians with 95\% credible intervals. The last column, $f_{\rm near}$, is the fraction of stars with a delay within 50\% of the prediction. $^{\rm a}$ HD~63204 and HD~210071. $^{\rm b}$ Also without TYC~9244-433-1 and TYC~2660-164-1. All four were chosen after seeing the result.}
+\end{table*}
+
+The fitted fraction of stars that follow their orbits is not a useful measure, although we had planned to quote it. It is 0.98 with the true orbits, but in three sets with orbits exchanged between stars it ranges from 0.51 to 0.74, because the model can accept a wide range of $|k|$ as agreement. We therefore computed the fraction $f_{\rm near}$ of stars with a delay within 50\% of the prediction. It is 0.64 (0.49--0.80) with the true orbits and 0.09--0.21 with exchanged orbits. We chose this measure after seeing the first fit and did not calibrate it on simulations. For the new stars alone, and for the stars outside the first test, its interval overlaps those with exchanged orbits. The evidence from these stars is therefore the second and fourth tests, not this fraction.
+
+\subsection{Prediction of later sectors}
+\label{sec:prediction}
+
+The orbits predict the later sectors. Seventy stars have usable timing both before and after the start of sector 100, with 164 later sectors. The gain in $\Lambda$ is 16.5, whereas the random orbits give a median of $-1.0$ and a 95th percentile of 6.0. None of 5000 random sets reaches the true value, and the calibrated value is $p < 0.0025$. Without the five stars with the largest gain, the uncalibrated value is $p=0.012$.
+
+The later sectors also make more stars eligible for the first test. We repeated it after the prediction test. It now has 26 eligible stars and gives $p=7\times10^{-11}$, and the six stars that became eligible give $p=0.002$ alone. All 20 stars that were eligible before keep the sign of $k$. The test uses only the phase, so it does not require $|k|$ near one: HD~75293, one of the six, has $|k|=12.6$ with a poor fit, so its timing does not follow the orbit, and we do not use it to weigh a companion.
+
+\subsection{Radial velocities}
+\label{sec:rv}
+
+DR4 includes velocities for single transits \citep{Blomme2026}. They provide a test of the sign of $k$ that is independent of TESS. They also respond to the light of the companion in a different way than the timing does, which we use in Section~\ref{sec:light}. We made this comparison after the timing test. For each star we fitted the velocity curve that Equation~(\ref{eq:delay}) implies, with a free signed amplitude $k_{\rm RV}$, a constant, and two harmonics of the rotation period to absorb the effect of spots on the line profiles. Figure~\ref{fig:ratio} compares the amplitudes from timing and from velocities.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth,height=0.65\textheight,keepaspectratio]{figures/ratio.pdf}
+\caption{Ratio of the measured to the predicted amplitude from timing (circles) and from DR4 epoch velocities (squares), with $1\sigma$ errors. The sign is defined so that the timing value is positive; a velocity value on the same side of zero therefore supports the direction that the timing gives. A timing value near one means that the companion gives little light. Stars are ordered by the precision of the timing.}
+\label{fig:ratio}
+\end{figure}
+
+Nine stars have $k_{\rm RV}$ different from zero by more than $2\sigma$. In eight of them the sign agrees with the timing. The exception is HD~63204. For all 18 stars, weighted by their errors, the chance of the observed alignment is 0.0028 if the signs are random. We also measured velocities from the epoch spectra ourselves, and obtained the same signs for these nine stars. Our first version of that measurement compared each spectrum with a mean that included it, and it was biased toward zero. We corrected it using eight binaries with DR4 spectroscopic orbits, for which the final version gives a mean amplitude ratio of 1.06.
+
+\begin{table*}[t]
+\centering
+\caption{Companions from the DR4 orbits and the size of the delay.}
+\label{tab:companions}
+\footnotesize
+\input{tab_companions}
+
+\smallskip
+\parbox{0.95\textwidth}{\footnotesize From top to bottom: stars with a faint companion, stars with a bright companion, and undecided stars. Values are medians with 68\% intervals. The $p$-values give the agreement of the measured $|k|$ with each solution. For some undecided stars, only part of the draws has a solution with a single main-sequence star. Close pairs, which are not listed, remain possible for most stars.}
+\end{table*}
+
+\subsection{Stability of the clock}
+\label{sec:stability}
+
+A change of the rotation period that has nothing to do with an orbit would distort the delay, and with it the mass of the companion. We therefore measured how steady the rotation is in stars without a known companion. Our control stars have no DR4 non-single-star solution and a renormalized unit weight error below 1.2. Among the 33 controls with median timing errors below 100~s, 30 are consistent with a constant period at the 5\% level. Among the 38 stars with DR4 non-single solutions and the same precision, only 17 are. The chance of so large a difference is $4\times10^{-5}$ (Fisher's exact test, made after the main test).
+
+We fitted a quadratic ephemeris to the 75 controls with at least five sectors over at least 3.8~yr. Two have a curvature above $4\sigma$. HD~68555 has $\dot P/P = (7.7\pm0.6)\times10^{-6}$~yr$^{-1}$, and CD$-$44~3656 has $(-1.6\pm0.4)\times10^{-6}$~yr$^{-1}$. Without a sign of a companion in DR4, these are candidates for intrinsic period changes. HD~63204 shows that such changes can hide an orbit. Its residuals reach thousands of seconds and do not follow its DR4 orbit, which its velocities confirm.
+
+\section{Companions}
+\label{sec:companions}
+
+We now use the size of the delay to weigh the companions, with the model of Section~\ref{sec:compmethod}. We begin with the stars in which the timing chooses between the two solutions of the Gaia orbit, and then turn to orbits that are too large for any single main-sequence companion.
+
+\subsection{Faint companions}
+\label{sec:faint}
+
+The timing decides between the two solutions of the Gaia orbit in 10 of the 21 stars (Figure~\ref{fig:companions} and Table~\ref{tab:companions}). Eight of these have a faint companion. Their delays are as large as the orbit of the center of light predicts, whereas a bright companion would make them 2.2 to 6.5 times larger. The masses of the companions are 0.2--0.7~$M_\odot$. The best measured is that of J192135.14+440302.4, with $|k|=0.99$ (0.95--1.02) and a mass of 0.57~$M_\odot$. For each of the eight stars, the bright solution would have a mass of 1.6--2.1~$M_\odot$, so the timing changes the mass by a factor of at least 2.5.
+
+Timing does not show what the faint companions are. At these masses, a main-sequence star gives less than 1\% of the light, so $|k|$ is the same for a red dwarf and for a white dwarf. Both are expected. Among main-sequence A and F stars with companions found by pulsation timing, \citet{Murphy2018} estimated that $21\pm6$\% of the companions are white dwarfs.
+
+Ten more stars are undecided. For HD~102454, the bright solution lies at our $3\sigma$ limit and is excluded only in some variants of the calculation. Some of the others have large timing errors. In several, the orbit is close to the largest that a single main-sequence companion can produce, where the faint and the bright solutions merge. The remaining star, HD~69193, has an orbit that no single main-sequence companion can explain (Section~\ref{sec:heavy}).
+
+\subsection{Bright companions}
+\label{sec:light}
+
+Two stars have bright companions. TYC~9244-433-1, a Si star, has $|k|=2.20$ (2.07--2.33), and TYC~2660-164-1, a Sr star, has $|k|=2.03$ (1.85--2.20). Each has six sectors, and the orbit fits both ($\chi^2_\nu=0.15$ and 0.25). A companion that gives 23\% of the light explains both values. Its mass is 1.94~$M_\odot$ (1.83--2.02) in the first system and 1.47~$M_\odot$ (1.31--1.76) in the second. If the light of the companion were neglected, the masses would be 0.77 and 0.59~$M_\odot$.
+
+The DR4 epoch velocities support this explanation for TYC~9244-433-1. They have the same sign as the timing, but their amplitude is only $0.98\pm0.10$ times the prediction. This is the signature of unresolved light from two stars: the velocity of the blended lines follows the center of light, as the astrometry does, whereas the timing follows the magnetic star alone. The two sets of lines would be at most about 30~km~s$^{-1}$ apart, and the measured line broadening is 168~km~s$^{-1}$. As expected, a search for a second set in the DR4 spectra found nothing. For TYC~2660-164-1 the velocities show no orbital motion ($-0.16\pm0.15$). Strong lines from the companion could cancel the shift, but the velocities do not confirm the timing of this star.
+
+HD~210071 may be a third case. It has $|k|=1.84\pm0.06$ from timing, against $0.53\pm0.06$ from velocities. Light from the companion would produce both departures, because it also pulls the blended lines toward the companion's velocity. \citet{Kochukhov2022} found the second effect in $\varphi$~Dra. However, the timing of HD~210071 rests on six sectors, its fit is poor ($\chi^2_\nu=6.3$), and its phase test is not significant ($p=0.25$). We regard it as a candidate for spectroscopy, not as a detection. DR4 lists no double-lined epoch spectra for any of the 18 stars of the first test.
+
+\subsection{Companions too heavy for a single star}
+\label{sec:heavy}
+
+A single main-sequence companion cannot make $\mathcal{A}$ much larger than about 0.3, because a heavier star also gives more light. Of the 166 timed stars, 162 have an astrometric orbit, and four of these orbits are too large for any such companion (Table~\ref{tab:heavy}). This selection uses the astrometry alone. We then asked whether the timing and the velocities agree that the companion is dark. For this step we accepted stars with five sectors, one fewer than in the first test, and we added it after we had seen the four stars.
+
+\begin{table*}[t]
+\centering
+\caption{The four stars whose companion is too heavy to be a single main-sequence star.}
+\label{tab:heavy}
+\footnotesize
+\input{tab_heavy}
+
+\smallskip
+\parbox{0.9\textwidth}{\footnotesize Values are medians with 68\% intervals; velocity errors are $1\sigma$. The mass of a close pair is that of both stars together, for the fainter of the two solutions. The sign of $k_{\rm RV}$ is positive if the velocities give the same direction of motion as the timing.}
+\end{table*}
+
+In two of the four stars, all three measurements agree. HIP~2418, a B8 Si star, has $|k|=1.13$ (1.01--1.25) from timing and $1.14\pm0.23$ from velocities. HIP~50787, a B9 Si~Cr star, has $1.08$ (0.88--1.27) and $1.07\pm0.07$. The two methods also agree on the direction of motion in both stars (Figure~\ref{fig:heavy}). The companion therefore gives little light, and its mass is 1.92~$M_\odot$ (1.65--2.05) in HIP~2418 and 1.40~$M_\odot$ (1.32--1.47) in HIP~50787. For HIP~50787, DR4 also lists a spectroscopic orbit, which has a similar period and gives $1.05\pm0.11$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/heavy.pdf}
+\caption{Rotation timing (left) and DR4 epoch velocities (right) of the two stars with heavy companions of little light. The lines are the predictions of the DR4 astrometric orbit for a companion without light. They are not fitted in amplitude or phase; only the direction of motion was chosen from the timing, and it is the same in the left and right panels. A linear ephemeris was removed from the timing and a constant from the velocities.}
+\label{fig:heavy}
+\end{figure*}
+
+Two kinds of companion remain. The first is a close pair of main-sequence stars, of about 1.0~$M_\odot$ each in HIP~2418 and 0.7~$M_\odot$ each in HIP~50787. Such a pair gives only 1--2\% of the light and would change $|k|$ by 2--5\%, which is less than our errors. The second is a compact object. A mass of 1.9~$M_\odot$ is above the limit for a white dwarf, so in HIP~2418 it would be a neutron star. In HIP~50787 it would be a neutron star or a very massive white dwarf. A bright pair would give $|k|\approx1.6$, which the timing disfavors but does not exclude ($p=0.08$ and 0.03).
+
+The data do not decide between a pair and a compact object. Close pairs in triple systems are common, so we regard a pair as the more ordinary explanation. The orbits, with eccentricities of 0.47 and 0.36, do not help: \citet{Shahaf2022} found typical eccentricities of 0.4 for Gaia binaries with probable neutron stars, but triple systems can have such orbits too.
+
+The other two stars are less clear. The timing and the velocities of HD~307699 are too imprecise. For HD~69193, the timing gives $|k|=1.47$ (1.17--1.80), and the velocities do not show the motion that a dark companion would cause. A bright pair fits the timing best, with a total mass of 3.0--3.9~$M_\odot$, but this star needs better velocities.
+
+\section{The companion of HD 64369}
+\label{sec:hd64369}
+
+In the systems above, Gaia gives the orbit and the timing gives the light of the companion. In HD~64369 the orbit itself is incomplete, and the timing helps to complete it. DR4 gives an astrometric acceleration and its time derivative, which means that the orbit is longer than the Gaia baseline of 5.5~yr. The timing shows a wave with an amplitude of about 170~s over 29 sectors and 7.2~yr. The wave has the same shape in both pipelines and in the first and second harmonics of the light curve.
+
+We fitted one Keplerian orbit to the timing and to the DR4 epoch astrometry, a combination that \citet{ElBadry2026} also used for the 16~yr orbit of Gaia~BH27. Our astrometric fits reproduce the published DR4 orbits of five other stars. We added 0.02~mas in quadrature to the astrometric errors and scaled the timing errors by 0.31, which is the value that the scatter about a free orbit requires. We fixed $|k|=1$, so the fit assumes a companion that gives little light and does not test this. The fit has $\chi^2=110$ for 90 degrees of freedom. The mirror orbit has $\chi^2=181$ and is excluded.
+
+To estimate the chance of such an agreement, we replaced the timing with waves of the same shape and scatter but random phase. None of 60 trials reached the $\chi^2$ of the real data, so $p<0.02$. The epoch velocities change in the predicted direction, by $1.9\pm0.9$ times the predicted amount, which is only weak support.
+
+Figure~\ref{fig:hd64369} shows the joint orbit. The $1\sigma$ range of the orbital period is 6700--8500~d (18--23~yr), and the $2\sigma$ range is 5900--10,200~d. The semi-major axis of the star is 2.7--3.6~au, the eccentricity is about 0.3, and the orbit is within $2^\circ$ of edge-on. For an assumed primary mass of 2.5~$M_\odot$ and a dark companion, the companion mass is 0.86--1.03~$M_\odot$. A main-sequence star or a white dwarf would fit. The data cover about half of the orbit, so the period could move by more than its formal error if the rotation period also drifts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth,height=0.65\textheight,keepaspectratio]{figures/hd64369.pdf}
+\caption{HD~64369. Top: rotation timing and the joint orbit. Bottom: residuals of the DR4 epoch astrometry for a star without a companion (squares) and for the same joint orbit (circles). The timing fixes the direction of the motion and extends the coverage to 10.9~yr.}
+\label{fig:hd64369}
+\end{figure}
+
+We applied the same procedure to HD~68476, which also has an acceleration that changes with time. Its eight sectors allow an orbit with $|k|=1$, but they do not constrain it, because the fit has almost as many parameters as timing points.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The size of the delay separates companions that Gaia alone cannot tell apart. This is the main use of the method for unresolved binaries in DR4. The classification of \citet{Shahaf2019} finds companions that are too heavy for their light, but for smaller orbits it leaves two masses. Photometry in several bands can choose between them if both stars follow the normal relation between mass and light \citep{BailerJones2026}, which is uncertain for Ap/Bp stars because their spectra are peculiar. The delay does not depend on the spectrum. It measures the orbit of the magnetic star directly, and a model of the companion's light is needed only to interpret the result.
+
+The companions also bear on the origin of the magnetic fields. If a merger made the magnetic star, then a system with a close pair as its companion began with at least four stars. If the companion is a compact object, its progenitor was the more massive star and may have transferred mass to the star that is now magnetic. The two systems with heavy companions are therefore worth a closer study. Infrared spectra could show the lines of two cool dwarfs, and more velocities would improve the mass. Whether the companions of magnetic stars differ as a class from those of other stars is a question for a larger sample. The ten stars that we decide are not a fair sample of the companions, because the timing decides most easily where the orbit of the center of light is well below the maximum for a single star.
+
+These results rest on a clock that is not new. The delay was known in $\varphi$~Dra from a spectroscopic orbit \citep{Kochukhov2022}, and \citet{ElBadry2026} compared rotation timing with an astrometric orbit in Gaia~BH27, used it to choose the direction of the orbit, and combined the two kinds of data. We add a test on a sample that was selected without reference to the timing, with the failures reported, a repetition of it on new stars, and a measurement of how steady the clock is in stars without a known companion. We know of no earlier test of this kind for rotating stars. For most of these stars the lines are broad and the velocity amplitudes are a few km~s$^{-1}$, so timing with TESS is competitive with the epoch velocities.
+
+The white dwarf and the Ap/Bp stars also share a limitation. \citet{ElBadry2026} found small residuals in Gaia~BH27 and attributed them to slow changes in the shape of the light curve. HD~63204 is a more extreme case of a rotation signal that does not follow the orbit. The size of the delay gives a mass only if the fit to the orbit is good, which is why we required a good fit for the 21 stars selected in Section~\ref{sec:compmethod}.
+
+Timing is not an efficient way to discover companions. Only three of the 33 well-measured stars without a DR4 solution depart from a constant period, so few companions that timing could detect are missing from DR4. Even with the later sectors, only 26 of 166 timed stars with orbits had enough sectors and a large enough signal to be tested singly. The others show the delay only as groups, and a group of seven stars with three to five sectors is too small to show it at all. The value of timing is in combination with Gaia: it weighs companions that Gaia has already found, it lengthens the baseline for systems such as HD~64369, and more sectors will bring more of the DR4 acceleration solutions within reach.
+
+Three limitations apply to the tests of the clock. First, the four tests are not equally strong. The sample of the first is small, and one-third of it was seen before the test; we therefore quote the holdout separately. The second was designed after the first result was known, and the third has too little power. The fourth has neither weakness, but we chose its statistic after we knew how many sectors each star has. The prediction of the later sectors had its statistic fixed before we looked at the data, but it uses stars from the earlier tests. Second, about 1 in 38 control stars shows curvature that could be mistaken for a long orbit, so a wave in the timing alone does not establish a companion. Third, the QLP times for sectors 87--99 rest on the consistency among stars, not on a second pipeline. The result is unchanged without those sectors (Table~\ref{tab:robust}).
+
+The companion masses have limits of their own. They depend on the DR4 masses of the magnetic stars, which come from models of normal stars and could be biased by the peculiar spectra. A bias of 15\% does not change our decisions. The two stars with heavy companions were selected by their orbits, but each has only five sectors. More TESS data will test them.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Gaia measures the orbits of unresolved binaries from their center of light, and this leaves the mass of the companion ambiguous. We have shown that the rotation of a magnetic star removes the ambiguity, because the delay of the rotation signal gives the motion of the star itself. Brightness measurements thus provide the mass and the light of companions that Gaia does not resolve. Our results are as follows.
+
+\begin{enumerate}
+\item Of 21 Ap/Bp stars with well-measured delays, eight have faint companions of 0.2--0.7~$M_\odot$, where the orbit alone also allows a bright companion of 1.6--2.1~$M_\odot$. The faint companions can be red dwarfs or white dwarfs. Two stars have bright companions of about 1.9 and 1.5~$M_\odot$, which give about 23\% of the light. DR4 velocities support the first of these and do not confirm the second. The other 11 stars are undecided.
+\item In four of 162 astrometric orbits, the companion is too heavy for its light to be a single main-sequence star. For HIP~2418 and HIP~50787, the timing and the velocities agree that the companion gives little light. Its mass is about 1.9~$M_\odot$ in the first system and 1.4~$M_\odot$ in the second. Each companion is either a close pair of dwarfs, which we regard as the more ordinary explanation, or a compact object. In HIP~2418 the compact object would be a neutron star.
+\item The clock works for Ap/Bp stars as a class. As a group, the rotation phases of 18 stars trace their Gaia DR4 orbits, with $p=7.5\times10^{-7}$ for all stars and $9.9\times10^{-5}$ for 12 stars that had not been examined before. A group of 57 new stars from other catalogs also follows its orbits, with $p<0.0025$ in a test that we fixed before comparing them with the orbits. The same holds for the other 84 stars of the first sample, in a test designed after the first result ($p=5\times10^{-4}$). A test of seven stars with few sectors is inconclusive. The orbits also predict the timing of 70 of these stars in TESS sectors 100--111 ($p < 0.0025$).
+\item Timing gives the third dimension of an astrometric orbit. DR4 epoch velocities confirm the direction of motion in eight of nine stars. Timing also extends orbits beyond the span of Gaia. One orbit with a period of about 20~yr and a companion of about 0.9~$M_\odot$, for an assumed primary mass of 2.5~$M_\odot$, explains the timing and the epoch astrometry of HD~64369, for which DR4 gives only an acceleration.
+\item Thirty of 33 well-measured stars without DR4 companions keep a constant period within the errors. HD~68555 and CD$-$44~3656 are candidates for intrinsic period changes, and HD~63204 shows that such changes can hide an orbit. Orbits and changes of rotation must be separated before a companion is weighed.
+\item The barycentric correction of QLP light curves is wrong by up to several hundred seconds in at least sectors 14, 15, 80 and 100--104. This affects any precise timing with those files, not only that of rotation.
+\end{enumerate}
+
+The present sample is small, and the method applies to stars whose surface pattern is stable for years. Within that limit, it requires only repeated photometry. Each further TESS sector lengthens the time span, and the PLATO mission \citep{Rauer2025} is designed to provide long, precise light curves of many bright stars. Such data can decide the nature of more companions, test whether magnetic stars have unusual ones, and complete more of the orbits that Gaia measures on the sky.
+
+\begin{acknowledgments}
+This work used data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis Consortium, and data collected by the TESS mission and obtained from the Mikulski Archive for Space Telescopes. It made use of NASA's Astrophysics Data System and Science Explorer. The analysis and the text were prepared with the assistance of Claude (Anthropic).
+\end{acknowledgments}
+
+\facilities{TESS, Gaia}
+
+\software{astropy \citep{Astropy2022}, NumPy, SciPy, pandas, matplotlib, astroquery}
+
+
+%% ---- END BODY ----
+
+\bibliographystyle{aasjournalv7}
+\bibliography{references}
+
+\end{document}

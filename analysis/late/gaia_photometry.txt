@@ -1,0 +1,14 @@
+158
+           n  A_mmag  rms_mmag    e_all   pred
+count  158.0   158.0     158.0    158.0  158.0
+mean   102.2    11.3       3.9   2774.1  274.2
+std     33.9     9.1       4.1   4812.5  193.0
+min     52.0     0.3       0.9    119.1    2.0
+25%     81.0     4.7       2.1    577.6  130.2
+50%     99.5     8.8       2.8   1140.9  236.0
+75%    115.8    15.2       3.9   2568.9  380.1
+max    290.0    44.5      41.7  39995.1  847.6
+span -135.0891506629996 1868.3051318470389 useful (error per third of the mission below half the delay) 0
+Empty DataFrame
+Columns: [Name, n, t0, t1, P, A_mmag, rms_mmag, e_all, pred, elig, per_third, useful]
+Index: []

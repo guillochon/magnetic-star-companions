@@ -1,0 +1,2 @@
+55 stars signal passes 0.88 median p 0.01
+55 stars no signal passes 0.12 median p 0.36
